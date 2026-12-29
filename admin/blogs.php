@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../includes/blog_markdown.php';
 require_permission('blog_management');
 $error = '';
 $edit = null;
@@ -9,14 +10,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $id = filter_var($_POST['id'] ?? 0, FILTER_VALIDATE_INT) ?: 0;
     if ($action === 'delete' && $id > 0) {
-        $q = $pdo->prepare('SELECT featured_image FROM blogs WHERE id=?'); $q->execute([$id]); $oldImage = $q->fetchColumn();
+        $q = $pdo->prepare('SELECT slug, featured_image FROM blogs WHERE id=?'); $q->execute([$id]); $oldRow = $q->fetch();
+        $oldImage = $oldRow['featured_image'] ?? '';
+        $oldSlug = $oldRow['slug'] ?? '';
         $pdo->prepare('DELETE FROM blogs WHERE id=?')->execute([$id]);
         if ($oldImage && str_starts_with($oldImage, 'uploads/blogs/')) { $path=realpath(__DIR__.'/../'.$oldImage); $dir=realpath(__DIR__.'/../uploads/blogs'); if($path&&$dir&&str_starts_with($path,$dir.DIRECTORY_SEPARATOR)){@unlink($path);} }
+        blog_sync_all($pdo, __DIR__ . '/..', $oldSlug);
         header('Location: blogs.php?deleted=1'); exit;
     }
     if ($action === 'toggle_status' && $id > 0) {
         $nextStatus = ($_POST['status'] ?? '') === 'published' ? 'published' : 'unpublished';
         $pdo->prepare('UPDATE blogs SET status=?, published_at=IF(?="published",COALESCE(published_at,NOW()),published_at) WHERE id=?')->execute([$nextStatus, $nextStatus, $id]);
+        blog_sync_all($pdo, __DIR__ . '/..');
         header('Location: blogs.php?saved=1'); exit;
     }
     if ($action === 'save') {
@@ -41,14 +46,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if (!$error) {
             try {
+                $previousSlug = null;
                 if ($id) {
-                    $q=$pdo->prepare('SELECT featured_image FROM blogs WHERE id=?');$q->execute([$id]);$previousImage=$q->fetchColumn();
+                    $q=$pdo->prepare('SELECT slug, featured_image FROM blogs WHERE id=?');$q->execute([$id]);$prevRow=$q->fetch();$previousImage=$prevRow['featured_image']??'';$previousSlug=$prevRow['slug']??null;
                     $sql='UPDATE blogs SET title=?,slug=?,description=?,content=?,category=?,tags=?,author_name=?,status=?,published_at=IF(?="published",COALESCE(published_at,NOW()),NULL)';$args=[$titleText,$slug,$desc,$content,$category,$tags,$author,$status,$status];
                     if($image){$sql.=',featured_image=?';$args[]=$image;}$sql.=' WHERE id=?';$args[]=$id;$pdo->prepare($sql)->execute($args);
                     if($image&&$previousImage&&str_starts_with($previousImage,'uploads/blogs/')){$old=realpath(__DIR__.'/../'.$previousImage);$dir=realpath(__DIR__.'/../uploads/blogs');if($old&&$dir&&str_starts_with($old,$dir.DIRECTORY_SEPARATOR)){@unlink($old);}}
                 } else {
                     $pdo->prepare('INSERT INTO blogs(title,slug,description,content,category,tags,author_name,featured_image,status,published_at) VALUES(?,?,?,?,?,?,?,?,?,IF(?="published",NOW(),NULL))')->execute([$titleText,$slug,$desc,$content,$category,$tags,$author,$image,$status,$status]);
                 }
+                blog_sync_all($pdo, __DIR__ . '/..', ($previousSlug && $previousSlug !== $slug) ? $previousSlug : null);
                 header('Location: blogs.php?saved=1'); exit;
             } catch (Throwable $e) { if($image){@unlink(__DIR__.'/../'.$image);} $error='Could not save the post. Check the slug and database schema.'; }
         }

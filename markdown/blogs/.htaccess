@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.md$">
+    Require all granted
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/markdown;charset=UTF-8 .md
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=UTF-8"
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>

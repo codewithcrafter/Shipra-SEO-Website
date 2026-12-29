@@ -1210,6 +1210,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
 
+      let manualSelection = false;
+      let manualScrollY = window.scrollY;
+
       const renderDiscreteBook = () => {
         pages.forEach((pg, i) => {
           const isTurned = i < currentPage;
@@ -1225,6 +1228,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const syncDiaryFromScroll = () => {
         scrollTick = false;
+        if (manualSelection) {
+          if (Math.abs(window.scrollY - manualScrollY) < 40) return;
+          manualSelection = false;
+        }
         if (!diaryTrack || window.innerWidth <= 960 || prefersReducedMotion) return;
         const rect = diaryTrack.getBoundingClientRect();
         const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - 96);
@@ -1260,14 +1267,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const flipTo = (idx) => {
         const targetIdx = ((idx % total) + total) % total;
         currentPage = targetIdx;
-        if (diaryTrack && window.innerWidth > 960 && !prefersReducedMotion) {
-          const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - 96);
-          const trackTop = window.scrollY + diaryTrack.getBoundingClientRect().top - 96;
-          const targetY = trackTop + (targetIdx / (total - 1)) * scrollable;
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        } else {
-          renderDiscreteBook();
-        }
+        manualSelection = true;
+        manualScrollY = window.scrollY;
+        renderDiscreteBook();
       };
 
       if (prevBtn) prevBtn.addEventListener('click', () => flipTo(currentPage - 1));
