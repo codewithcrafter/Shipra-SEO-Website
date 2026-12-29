@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>if(window.location.protocol==="file:"){var p=window.location.pathname.replace(/^\/[A-Za-z]:\/website/i,"").replace(/\/index\.html$/i,"/").replace(/\.html$/i,"");window.location.replace("http://localhost/website"+(p||"/")+window.location.search+window.location.hash);}</script>
   <title>On-Page SEO Essentials: Structuring Pages That Rank and Convert | Shipra Chauhan — SEO Blog</title>
   <meta name="description" content="From semantic headings to internal linking and meta tags, discover the on-page SEO details that elevate organic performance." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  
+  <link rel="canonical" href="https://shiprachauhan.com/blog/on-page-seo-best-practices.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/styles.css?v=3d28" />
+  <link rel="stylesheet" href="../css/styles.css?v=navbar-sharp-20261223" />
 </head>
 <body data-page="blog-detail">
   <header class="site-header">
@@ -35,18 +38,18 @@
 
     <nav class="navbar" aria-label="Main Navigation">
       <div class="container navbar__inner">
-        <a href="../index.html" class="brand">
+        <a href="../" class="brand">
           <span>Shipra Chauhan<span class="brand__sub">SEO Consultant</span></span>
         </a>
         <ul class="nav-menu">
-          <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="../about.html" class="nav-link">About</a></li>
-          <li><a href="../services.html" class="nav-link">Services</a></li>
-          <li><a href="../blog.html" class="nav-link is-active" aria-current="page">Blog</a></li>
-          <li><a href="../contact.html" class="nav-link">Contact</a></li>
+          <li><a href="../" class="nav-link">Home</a></li>
+          <li><a href="../about" class="nav-link">About</a></li>
+          <li class="services-nav-item"><a href="../services" class="nav-link services-overview-link">Services</a><button type="button" class="services-menu-trigger" aria-label="Open services menu" aria-expanded="false" aria-controls="servicesMegaMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><div class="services-mega-menu" id="servicesMegaMenu" hidden><a href="../services/on-page-seo"><span>✦</span><strong>On-Page SEO</strong><small>Content, intent and page optimisation</small></a><a href="../services/technical-seo"><span>⌘</span><strong>Technical SEO</strong><small>Crawlability, speed and site health</small></a><a href="../services/off-page-seo"><span>↗</span><strong>Off-Page SEO</strong><small>Authority and trusted mentions</small></a><a href="../services/local-seo"><span>⌖</span><strong>Local SEO</strong><small>Be found in your service area</small></a><a href="../services/ecommerce-seo"><span>▣</span><strong>E-commerce SEO</strong><small>Product discovery and growth</small></a><a href="../services/geo-services"><span>✧</span><strong>GEO Services</strong><small>Visibility in generative search</small></a></div></li>
+          <li><a href="../blog" class="nav-link is-active" aria-current="page">Blog</a></li>
+          <li><a href="../contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="../contact.html" class="btn btn--primary btn--sm">Let's Connect</a>
+          <a href="../contact" class="btn btn--primary btn--sm">Let's Connect</a>
           <button type="button" class="nav-toggle" aria-label="Open navigation menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
           </button>
@@ -58,13 +61,13 @@
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__links">
-        <a href="../index.html" class="mobile-drawer__link">Home</a>
-        <a href="../about.html" class="mobile-drawer__link">About</a>
-        <a href="../services.html" class="mobile-drawer__link">Services</a>
-        <a href="../blog.html" class="mobile-drawer__link is-active">Blog</a>
-        <a href="../contact.html" class="mobile-drawer__link">Contact</a>
+        <a href="../" class="mobile-drawer__link">Home</a>
+        <a href="../about" class="mobile-drawer__link">About</a>
+        <a href="../services" class="mobile-drawer__link">Services</a>
+        <a href="../blog" class="mobile-drawer__link is-active">Blog</a>
+        <a href="../contact" class="mobile-drawer__link">Contact</a>
       </div>
-      <a href="../contact.html" class="btn btn--primary">Let's Connect</a>
+      <a href="../contact" class="btn btn--primary">Let's Connect</a>
     </div>
   </div>
 
@@ -72,9 +75,9 @@
     <section class="page-hero">
       <div class="container article-layout">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
+          <a href="../">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../blog.html">Blog</a>
+          <a href="../blog">Blog</a>
           <span aria-hidden="true">/</span>
           <span>On-Page SEO</span>
         </nav>
@@ -93,15 +96,24 @@
         <img decoding="async" loading="lazy" height="360" width="540" src="../assets/images/blog-seo-strategy.webp" alt="On-Page SEO Essentials: Structuring Pages That Rank and Convert" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:34px;border:1px solid var(--border-cream);" />
         <h2>1. Craft Clear Title Tags &amp; Meta Descriptions</h2>
         <p>Your title tag is both a ranking signal and your first impression in search results. Keep titles concise, front-load the primary topic, and write meta descriptions that accurately preview the value of the page.</p>
+        <p>Write for the person scanning several results, not for a formula. A service page title should tell a visitor what is offered and, where useful, who it is for. An article title should set a clear expectation about the question it answers. Give important pages distinct titles instead of repeating the same brand phrase everywhere. A description can mention a practical benefit or the details covered, but it should not promise a result the page cannot deliver. Search engines may rewrite snippets, so keep the title, page heading and visible content aligned.</p>
+        <p>When a page has impressions but few clicks, compare its title and description with the queries it appears for. A mismatch may be more important than the wording itself. Update a small number of pages, record the change and allow enough data to accumulate before deciding whether it helped. Avoid adding dates unless the content is maintained for that year. Clear and accurate metadata helps attract the right visitor; it cannot make an irrelevant page useful.</p>
         <h2>2. Use Logical Heading Hierarchy</h2>
         <p>Use a single descriptive H1 for the main topic, followed by structured H2 and H3 subheadings that make the page effortless to scan.</p>
+        <p>Headings are signposts. Someone should be able to skim them and understand the order of ideas before reading every paragraph. Use an H2 for a major section and an H3 for a genuine subsection within it. Do not choose heading levels just because a size looks attractive; use CSS for visual styling and keep the document structure logical. A page may have a short H1 followed by several clear sections, while a detailed guide may need nested subtopics.</p>
+        <p>Keep headings specific enough to be useful. “Pricing factors” tells a visitor more than “More information.” If a section answers a common question, a question heading can work well, provided the content gives a direct and complete answer. Avoid repeating the same keyword in every heading. Read the headings aloud in sequence: if they sound like a list of search phrases rather than a helpful outline, rewrite them in natural language.</p>
         <h2>3. Strengthen Internal Linking</h2>
         <p>Descriptive anchor text helps search engines discover related pages and guides readers naturally toward your core services or deeper resources.</p>
+        <p>Place a link where a reader would reasonably want the next piece of information. A guide about a process might link to a detailed explanation of one step, while a service page can point to a case study or contact route. Describe the destination in the anchor text rather than relying on “click here.” Check that the target is current and that the surrounding sentence explains why it is relevant. A link should not interrupt the paragraph or lead to a page with a different promise.</p>
+        <p>Review the site for useful pages with few incoming links, broken destinations and old URLs that send visitors through several redirects. There is no ideal number of links for every page. A long guide may naturally contain more than a short product page. Add links because they help a person move through the subject, not to hit a quota. A simple topic map can help writers connect related content without linking every repeated phrase.</p>
         <h2>4. Optimize Media &amp; Accessibility</h2>
         <p>Compress images, use descriptive filenames, and write helpful alt attributes so every visual asset supports both accessibility and search context.</p>
+        <p>Choose an image that contributes something: a product view, a diagram, a real project or a clear example. Resize it to the dimensions used on the page and select a suitable modern format where supported. A huge image can slow a useful page, while over-compression can make a product detail impossible to inspect. Specify image dimensions so the layout has room before the file loads, and use responsive sources when the site serves different screen sizes.</p>
+        <p>Alt text should describe the purpose of an informative image in context. A diagram may need a short explanation of what it shows; a decorative flourish can use empty alt text so assistive technology skips it. Do not stuff keywords into image descriptions. Captions can provide extra context that should be available to everyone. Test the page with images disabled and with a keyboard to check that information and controls remain understandable.</p>
+        <p><strong>Conclusion:</strong> Strong on-page work makes a page clear to people first. Write accurate snippets, structure ideas with useful headings, link related resources and prepare media that loads well and remains accessible.</p>
         <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border-cream);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
-          <a href="../blog.html" class="btn btn--secondary">&larr; Back to All Articles</a>
-          <a href="../contact.html" class="btn btn--primary">Discuss Your SEO Strategy</a>
+          <a href="../blog" class="btn btn--secondary">&larr; Back to All Articles</a>
+          <a href="../contact" class="btn btn--primary">Discuss Your SEO Strategy</a>
         </div>
       </div>
     </section>
@@ -114,8 +126,8 @@
             <p class="cta-box__desc">Let's turn these insights into measurable organic growth for your website.</p>
           </div>
           <div class="cta-box__actions">
-            <a href="../contact.html" class="btn btn--white">Book a Consultation</a>
-            <a href="../contact.html" class="btn btn--outline-white">Contact Me</a>
+            <a href="../contact" class="btn btn--white">Book a Consultation</a>
+            <a href="../contact" class="btn btn--outline-white">Contact Me</a>
           </div>
         </div>
       </div>
@@ -306,7 +318,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand footer-brand">
+          <a href="../" class="brand footer-brand">
             <span>Shipra Chauhan<span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span></span>
           </a>
           <p class="footer-desc">Helping businesses build strong search foundations, attract high-intent organic traffic, and grow sustainably through smart SEO strategies.</p>
@@ -314,21 +326,22 @@
         <div>
           <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../about.html">About</a></li>
-            <li><a href="../services.html">Services</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../">Home</a></li>
+            <li><a href="../about">About</a></li>
+            <li><a href="../services">Services</a></li>
+            <li><a href="../blog">Blog</a></li>
+            <li><a href="../contact">Contact</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer-heading">SEO Services</h3>
           <ul class="footer-links">
-            <li><a href="../services/search-engine-optimization.html">Search Engine Optimization</a></li>
-            <li><a href="../services/technical-seo.html">Technical SEO</a></li>
-            <li><a href="../services/on-page-seo.html">On-Page SEO</a></li>
-            <li><a href="../services/keyword-research.html">Keyword Research</a></li>
-            <li><a href="../services/website-seo-audit.html">Website SEO Audit</a></li>
+            <li><a href="../services/on-page-seo">On-Page SEO</a></li>
+            <li><a href="../services/technical-seo">Technical SEO</a></li>
+            <li><a href="../services/off-page-seo">Off-Page SEO</a></li>
+            <li><a href="../services/local-seo">Local SEO</a></li>
+            <li><a href="../services/ecommerce-seo">E-commerce SEO</a></li>
+            <li><a href="../services/geo-services">GEO Services</a></li>
           </ul>
         </div>
         <div>
@@ -351,6 +364,9 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
 
-  <script src="../js/main.js?v=3d35" defer></script>
+  <script src="../js/main.js?v=services-movedown-20261223" defer></script>
 </body>
 </html>
+
+
+

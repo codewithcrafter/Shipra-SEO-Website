@@ -1,17 +1,21 @@
-<!DOCTYPE html>
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+$managedPosts = db()->query("SELECT title,slug,description,category,author_name,featured_image,published_at FROM blogs WHERE status='published' ORDER BY published_at DESC")->fetchAll();
+?><!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keyword Research | Shipra Chauhan — SEO Consultant</title>
-  <meta name="description" content="Data-driven Keyword Research by Shipra Chauhan to uncover high-intent search queries, topic clusters, and content opportunities." />
+  <title>Search Insights &amp; Strategy | Shipra Chauhan SEO Blog</title>
+  <meta name="description" content="Actionable perspectives on modern search engine algorithms, AI Overview optimization, technical architecture, and ethical organic growth." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/styles.css?v=3d28" />
+  <link rel="preload" as="style" href="css/styles.css?v=navbar-sharp-20261223" />
+  <link rel="stylesheet" href="css/styles.css?v=navbar-sharp-20261223" />
 </head>
-<body data-page="keyword-research">
+<body data-page="blog">
   <header class="site-header">
     <div class="top-bar">
       <div class="container top-bar__inner">
@@ -35,18 +39,18 @@
 
     <nav class="navbar" aria-label="Main Navigation">
       <div class="container navbar__inner">
-        <a href="../index.html" class="brand">
+        <a href="./" class="brand">
           <span>Shipra Chauhan<span class="brand__sub">SEO Consultant</span></span>
         </a>
         <ul class="nav-menu">
-          <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="../about.html" class="nav-link">About</a></li>
-          <li><a href="../services.html" class="nav-link is-active" aria-current="page">Services</a></li>
-          <li><a href="../blog.html" class="nav-link">Blog</a></li>
-          <li><a href="../contact.html" class="nav-link">Contact</a></li>
+          <li><a href="./" class="nav-link">Home</a></li>
+          <li><a href="about" class="nav-link">About</a></li>
+          <li class="services-nav-item"><a href="services" class="nav-link services-overview-link">Services</a><button type="button" class="services-menu-trigger" aria-label="Open services menu" aria-expanded="false" aria-controls="servicesMegaMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><div class="services-mega-menu" id="servicesMegaMenu" hidden><a href="services/on-page-seo"><span>✦</span><strong>On-Page SEO</strong><small>Content, intent and page optimisation</small></a><a href="services/technical-seo"><span>⌘</span><strong>Technical SEO</strong><small>Crawlability, speed and site health</small></a><a href="services/off-page-seo"><span>↗</span><strong>Off-Page SEO</strong><small>Authority and trusted mentions</small></a><a href="services/local-seo"><span>⌖</span><strong>Local SEO</strong><small>Be found in your service area</small></a><a href="services/ecommerce-seo"><span>▣</span><strong>E-commerce SEO</strong><small>Product discovery and growth</small></a><a href="services/geo-services"><span>✧</span><strong>GEO Services</strong><small>Visibility in generative search</small></a></div></li>
+          <li><a href="blog" class="nav-link is-active" aria-current="page">Blog</a></li>
+          <li><a href="contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="../contact.html" class="btn btn--primary btn--sm">Let's Connect</a>
+          <a href="contact" class="btn btn--primary btn--sm">Let's Connect</a>
           <button type="button" class="nav-toggle" aria-label="Open navigation menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
           </button>
@@ -58,13 +62,13 @@
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__links">
-        <a href="../index.html" class="mobile-drawer__link">Home</a>
-        <a href="../about.html" class="mobile-drawer__link">About</a>
-        <a href="../services.html" class="mobile-drawer__link is-active">Services</a>
-        <a href="../blog.html" class="mobile-drawer__link">Blog</a>
-        <a href="../contact.html" class="mobile-drawer__link">Contact</a>
+        <a href="./" class="mobile-drawer__link">Home</a>
+        <a href="about" class="mobile-drawer__link">About</a>
+        <a href="services" class="mobile-drawer__link">Services</a>
+        <a href="blog" class="mobile-drawer__link is-active">Blog</a>
+        <a href="contact" class="mobile-drawer__link">Contact</a>
       </div>
-      <a href="../contact.html" class="btn btn--primary">Let's Connect</a>
+      <a href="contact" class="btn btn--primary">Let's Connect</a>
     </div>
   </div>
 
@@ -72,52 +76,49 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
+          <a href="./">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../services.html">Services</a>
-          <span aria-hidden="true">/</span>
-          <span>Keyword Research</span>
+          <span>Blog</span>
         </nav>
-        <span class="eyebrow">SEO Service</span>
-        <h1 class="section-title" style="max-width:740px;">Keyword Research</h1>
-        <p class="section-subtitle" style="max-width:680px;">Target the exact phrases your ideal customers use—organized by search intent and business value.</p>
+        <span class="eyebrow">Shipra Chauhan SEO Blog</span>
+        <h1 class="section-title" style="max-width:740px;">Search Insights &amp; Strategy</h1>
+        <p class="section-subtitle" style="max-width:680px;">
+          Actionable perspectives on modern search engine algorithms, AI Overview optimization, technical architecture, and ethical organic growth.
+        </p>
       </div>
     </section>
-    <nav class="all-services-nav" aria-label="All SEO and GEO Services">
+
+    <section class="section">
       <div class="container">
-        <div class="all-services-nav__grid">
-          <a href="on-page-seo.html" class="all-services-nav__btn">On-Page SEO</a>
-          <a href="technical-seo.html" class="all-services-nav__btn">Technical SEO</a>
-          <a href="off-page-seo.html" class="all-services-nav__btn">Off-Page SEO</a>
-          <a href="local-seo.html" class="all-services-nav__btn">Local SEO</a>
-          <a href="ecommerce-seo.html" class="all-services-nav__btn">E-commerce SEO</a>
-          <a href="geo-services.html" class="all-services-nav__btn">GEO Services</a>
+        <!-- Search & Category Filter -->
+        <div class="blog-controls">
+          <div class="blog-filters" role="group" aria-label="Filter articles by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Articles</button>
+          </div>
+
+          <div class="blog-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" placeholder="Search SEO articles..." aria-label="Search SEO articles" data-blog-search />
+          </div>
         </div>
-      </div>
-    </nav>
 
+        <div class="contact-grid" style="grid-template-columns:1fr;align-items:start;">
+          <div>
+            <div class="blog-grid" style="grid-template-columns:repeat(2, 1fr);" data-blog-grid>
+              <?php foreach ($managedPosts as $post): ?>
+              <article class="blog-card" data-category="<?= e(strtolower($post['category'])) ?>">
+                <div class="blog-card__media"><img decoding="async" loading="lazy" src="<?= e($post['featured_image'] ?: 'assets/images/blog-seo-strategy.webp') ?>" alt="<?= e($post['title']) ?>" class="blog-card__img" width="400" height="250" /></div>
+                <div class="blog-card__body"><div class="blog-card__meta"><span>By <?= e($post['author_name']) ?> &middot; <time datetime="<?= e(date('Y-m-d', strtotime($post['published_at'] ?: 'now'))) ?>"><?= e(date('F j, Y', strtotime($post['published_at'] ?: 'now'))) ?></time></span></div><h2 class="blog-card__title"><a href="blog/<?= rawurlencode($post['slug']) ?>"><?= e($post['title']) ?></a></h2><p class="blog-card__excerpt"><?= e($post['description']) ?></p><a href="blog/<?= rawurlencode($post['slug']) ?>" class="service-card__link">Continue Reading &rarr;</a></div>
+              </article>
+              <?php endforeach; ?>
 
-
-    <section class="section section--white">
-      <div class="container article-layout article-prose">
-        <h2>Overview</h2>
-        <p>Effective keyword research goes far beyond sorting by search volume. I analyze how your audience searches across awareness, consideration, and decision stages so every piece of content serves a clear purpose.</p>
-
-        <h2>What's Included</h2>
-        <ul>
-          <li>Commercial, transactional, and informational keyword discovery</li>
-          <li>Competitor keyword gap and SERP landscape analysis</li>
-          <li>Topic cluster architecture to build topical authority</li>
-          <li>Prioritized keyword-to-URL mapping spreadsheet</li>
-          <li>Quick-win vs. long-term ranking opportunity breakdown</li>
-        </ul>
-
-        <h2>Who This Service Is For</h2>
-        <p>Teams planning a new website, content calendar, or service expansion.</p>
-
-        <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;">
-          <a href="../contact.html" class="btn btn--primary">Request a Consultation</a>
-          <a href="../services.html" class="btn btn--secondary">Back to All Services</a>
+            <div data-blog-empty style="display:none;text-align:center;padding:48px 20px;color:var(--charcoal-soft);">
+              <p>No articles matched your search. Try another keyword or select "All Articles".</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -127,11 +128,11 @@
         <div class="cta-box" data-reveal>
           <div class="cta-box__content">
             <h2 class="cta-box__title">Ready to Improve Your Website's Visibility?</h2>
-            <p class="cta-box__desc">Let's talk about how Keyword Research can support your organic growth goals.</p>
+            <p class="cta-box__desc">Want help applying these SEO strategies to your own website? Let's connect.</p>
           </div>
           <div class="cta-box__actions">
-            <a href="../contact.html" class="btn btn--white">Book a Consultation</a>
-            <a href="../contact.html" class="btn btn--outline-white">Contact Me</a>
+            <a href="contact" class="btn btn--white">Book a Consultation</a>
+            <a href="contact" class="btn btn--outline-white">Contact Me</a>
           </div>
         </div>
       </div>
@@ -149,7 +150,7 @@
             <span class="faq-heading-accent__line faq-heading-accent__line--short"></span>
           </div>
           <div class="faq-visual">
-            <img decoding="async" src="../assets/images/blog-seo-strategy.webp"
+            <img decoding="async" src="assets/images/blog-seo-strategy.webp"
               alt="SEO Strategy and Organic Search Performance Analytics"
               class="faq-visual__img" width="520" height="360" loading="lazy" />
           </div>
@@ -322,7 +323,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand footer-brand">
+          <a href="./" class="brand footer-brand">
             <span>Shipra Chauhan<span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span></span>
           </a>
           <p class="footer-desc">Helping businesses build strong search foundations, attract high-intent organic traffic, and grow sustainably through smart SEO strategies.</p>
@@ -330,21 +331,22 @@
         <div>
           <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../about.html">About</a></li>
-            <li><a href="../services.html">Services</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="./">Home</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="services">Services</a></li>
+            <li><a href="blog">Blog</a></li>
+            <li><a href="contact">Contact</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer-heading">SEO Services</h3>
-          <ul class="footer-links">
-            <li><a href="search-engine-optimization.html">Search Engine Optimization</a></li>
-            <li><a href="technical-seo.html">Technical SEO</a></li>
-            <li><a href="on-page-seo.html">On-Page SEO</a></li>
-            <li><a href="keyword-research.html">Keyword Research</a></li>
-            <li><a href="website-seo-audit.html">Website SEO Audit</a></li>
+                    <ul class="footer-links">
+            <li><a href="services/on-page-seo">On-Page SEO</a></li>
+            <li><a href="services/technical-seo">Technical SEO</a></li>
+            <li><a href="services/off-page-seo">Off-Page SEO</a></li>
+            <li><a href="services/local-seo">Local SEO</a></li>
+            <li><a href="services/ecommerce-seo">E-commerce SEO</a></li>
+            <li><a href="services/geo-services">GEO Services</a></li>
           </ul>
         </div>
         <div>
@@ -367,6 +369,10 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
 
-  <script src="../js/main.js?v=3d35" defer></script>
+  <script src="js/main.js?v=services-movedown-20261223" defer></script>
 </body>
 </html>
+
+
+
+

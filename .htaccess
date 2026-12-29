@@ -1,0 +1,35 @@
+Options -Indexes
+DirectorySlash Off
+RewriteEngine On
+DirectoryIndex index.html
+
+# Redirect external .html requests to clean URLs (avoiding redirect loops)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Normalize trailing slash on /services/ and /blog/ so relative assets resolve cleanly
+RewriteCond %{REQUEST_URI} ^(.*/(services|blog))/$ [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Keep /admin directory accessible without trailing slash
+RewriteRule ^admin$ admin/ [R=301,L]
+
+# Clean URLs for Blog and Services overview pages
+RewriteRule ^blog$ blog.php [L]
+RewriteRule ^services$ services.html [L]
+
+# Clean URLs for all other existing .html pages (root, services/*, blog/*)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)$ $1.html [L]
+
+# Redirect old blog-detail.php?slug=... URLs to clean /blog/<slug> URLs
+RewriteCond %{THE_REQUEST} \s/+(.*/)?blog-detail\.php\?slug=([a-z0-9-]+)[\s&] [NC]
+RewriteRule ^ /%1blog/%2? [R=301,L]
+
+# Dynamic blog article routes
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [QSA,L]
+RewriteRule ^blog-detail/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [QSA,L]

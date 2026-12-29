@@ -4,11 +4,62 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mainScript = document.querySelector('script[src*="js/main.js"]');
+  const mainScriptPath = mainScript ? new URL(mainScript.getAttribute('src'), window.location.href).pathname : '';
+  const publicBasePath = mainScriptPath.endsWith('/js/main.js') ? mainScriptPath.slice(0, -'/js/main.js'.length) : '';
+  const publicEndpoint = (file) => `${publicBasePath}/${file}`;
+  if (window.location.protocol === 'file:' && publicBasePath) {
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const rawHref = (link.getAttribute('href') || '').trim();
+      if (!rawHref || rawHref.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(rawHref)) return;
+      try {
+        const resolved = new URL(rawHref, window.location.href);
+        if (resolved.protocol === 'file:' && resolved.pathname.startsWith(publicBasePath)) {
+          const relPath = resolved.pathname.slice(publicBasePath.length) || '/';
+          link.setAttribute('href', `http://localhost/website${relPath}${resolved.search}${resolved.hash}`);
+        }
+      } catch (_) {}
+    });
+  }
+  const submitPublicEnquiry = async (formId, data) => {
+    const tokenResponse = await fetch(`${publicEndpoint('form-token.php')}?id=${encodeURIComponent(formId)}`, { credentials: 'same-origin' });
+    if (!tokenResponse.ok) throw new Error('Could not secure the form submission');
+    const token = await tokenResponse.json();
+    data.set('csrf_token', token.csrf_token);
+    data.set('form_key', token.form_key);
+    data.set('form_id', formId);
+    data.set('ajax', '1');
+    const response = await fetch(publicEndpoint('contact-submit.php'), { method: 'POST', body: data, credentials: 'same-origin' });
+    const responseText = await response.text();
+    let result;
+    try { result = JSON.parse(responseText); }
+    catch { throw new Error('The server returned an unreadable response. Please reload the page and try again.'); }
+    if (!response.ok || !result.ok) throw new Error(result.message || 'The enquiry could not be saved. Please try again.');
+    return result;
+  };
   const header = document.querySelector('.site-header');
   const backToTop = document.querySelector('.back-to-top');
   const navToggle = document.querySelector('.nav-toggle');
   const mobileDrawer = document.querySelector('.mobile-drawer');
   const drawerClose = document.querySelector('.mobile-drawer__close');
+
+  const servicesNav = document.querySelector('.services-nav-item');
+  const servicesTrigger = document.querySelector('.services-menu-trigger');
+  const servicesMenu = document.getElementById('servicesMegaMenu');
+  if (servicesNav && servicesTrigger && servicesMenu) {
+    const setServicesMenu = (open) => {
+      servicesMenu.hidden = !open;
+      servicesTrigger.setAttribute('aria-expanded', String(open));
+      servicesNav.classList.toggle('is-menu-open', open);
+    };
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      servicesNav.addEventListener('mouseenter', () => setServicesMenu(true));
+      servicesNav.addEventListener('mouseleave', () => setServicesMenu(false));
+    }
+    servicesTrigger.addEventListener('click', (event) => { event.stopPropagation(); setServicesMenu(servicesMenu.hidden); });
+    document.addEventListener('click', (event) => { if (!event.target.closest('.services-nav-item')) setServicesMenu(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setServicesMenu(false); });
+  }
 
   // 1. Scroll Progress Bar
   const progressBar = document.createElement('div');
@@ -330,13 +381,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       let isValid = true;
 
       const name = contactForm.querySelector('#name');
       const email = contactForm.querySelector('#email');
-      const website = contactForm.querySelector('#website');
+      const phone = contactForm.querySelector('#phone');
       const interest = contactForm.querySelector('#interest');
       const message = contactForm.querySelector('#message');
 
@@ -355,14 +406,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setError(email, '');
       }
 
-      const urlVal = website ? website.value.trim() : '';
-      const urlRegex = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i;
-      if (!website || !urlVal || !urlRegex.test(urlVal)) {
-        if (website) setError(website, 'Please enter a valid website URL (e.g., https://yourdomain.com).');
-        isValid = false;
-      } else {
-        setError(website, '');
-      }
 
       if (!interest || !interest.value.trim()) {
         if (interest) setError(interest, 'Please select your primary area of interest.');
@@ -375,25 +418,35 @@ document.addEventListener('DOMContentLoaded', () => {
         setError(message, '');
       }
 
+      const phoneValue = phone ? phone.value.trim() : '';
+      const phoneDigits = phoneValue.replace(/\D/g, '');
+      if (!phoneValue || phoneDigits.length < 7 || phoneDigits.length > 15 || !/^[+\d\s().-]+$/.test(phoneValue)) {
+        if (phone) setError(phone, 'Please enter a valid contact number, including country code if applicable.');
+        isValid = false;
+      } else if (phone) setError(phone, '');
+
       if (isValid) {
-        const subject = encodeURIComponent(`SEO & GEO Consultation Request — ${name.value.trim()}`);
-        const body = encodeURIComponent(
-          `Full Name: ${name.value.trim()}\n` +
-          `Business Email: ${email.value.trim()}\n` +
-          `Website URL: ${urlVal}\n` +
-          `Primary Area of Interest: ${interest.value.trim()}\n` +
-          `Current Search Challenges & Goals:\n${message ? message.value.trim() : ''}`
-        );
-        const mailtoHref = `mailto:contact@shiprachauhan.com?subject=${subject}&body=${body}`;
-
-        if (successBox) {
-          const mailtoLink = successBox.querySelector('#mailtoFallback');
-          if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
-          successBox.classList.add('is-visible');
-          successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        window.location.href = mailtoHref;
+        const button = contactForm.querySelector('[type="submit"]');
+        if (button) button.disabled = true;
+        try {
+          const data = new FormData(contactForm);
+          data.set('full_name', name.value.trim());
+          data.set('phone', phoneValue);
+          data.set('project_name', '');
+          data.set('selected_service', interest.value.trim());
+          await submitPublicEnquiry('contact-main', data);
+          if (successBox) {
+            successBox.textContent = 'Thank you. Your enquiry has been saved and submitted successfully.';
+            successBox.classList.add('is-visible');
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          Array.from(contactForm.elements).forEach((field) => { if (field.name !== 'csrf_token' && field.name !== 'form_key' && field.name !== 'form_id' && field.name !== 'return_to') field.value = ''; });
+        } catch (error) {
+          if (successBox) {
+            successBox.textContent = error.message || 'We could not save your enquiry. Please try again or email contact@shiprachauhan.com.';
+            successBox.classList.add('is-visible');
+          }
+        } finally { if (button) button.disabled = false; }
       }
     });
   }
@@ -474,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="sc-popup-subtitle">Share your details below and Shipra Chauhan will get back to you shortly.</p>
         </div>
         <div class="sc-popup-body">
-          <form class="sc-popup-form" id="scPopupForm" novalidate>
+          <form class="sc-popup-form" id="scPopupForm" method="post" novalidate>
             <div class="form-group">
               <label for="scPopupName">Full Name *</label>
               <input type="text" id="scPopupName" name="fullName" class="form-control" placeholder="Enter your full name" required />
@@ -497,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <button type="submit" class="btn btn--primary sc-popup-submit">Submit</button>
             <div class="sc-popup-status" id="scPopupStatus" role="status" aria-live="polite">
-              Opening your email client to send this inquiry to <a id="scPopupMailto" href="mailto:contact@shiprachauhan.com" style="text-decoration:underline;font-weight:700;">contact@shiprachauhan.com</a>.
+              Submit your details and Shipra Chauhan will follow up shortly.
             </div>
           </form>
         </div>
@@ -508,8 +561,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = overlay.querySelector('#scPopupClose');
     const popupBody = overlay.querySelector('.sc-popup-body');
     const form = overlay.querySelector('#scPopupForm');
+    form.action = publicEndpoint('contact-submit.php');
     const statusBox = overlay.querySelector('#scPopupStatus');
-    const mailtoAnchor = overlay.querySelector('#scPopupMailto');
 
     // Prevent background scroll on wheel/touch without touching body.overflow, position, or scrollTo
     const preventBgScroll = (e) => {
@@ -527,6 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const closePopup = () => {
+      document.body.classList.remove('sc-popup-open');
       overlay.classList.remove('is-open');
       overlay.removeEventListener('wheel', preventBgScroll);
       overlay.removeEventListener('touchmove', preventBgScroll);
@@ -544,6 +598,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     requestAnimationFrame(() => {
+      document.body.classList.add('sc-popup-open');
       overlay.classList.add('is-open');
     });
 
@@ -566,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
       inp.addEventListener('input', () => setFieldError(inp, ''));
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameInput = form.querySelector('#scPopupName');
       const phoneInput = form.querySelector('#scPopupPhone');
@@ -609,14 +664,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (valid) {
-        const subject = encodeURIComponent(`Callback Request — ${projectVal} (${nameVal})`);
-        const body = encodeURIComponent(
-          `Full Name: ${nameVal}\nContact Number: ${phoneVal}\nEmail Address: ${emailVal}\nProject Name: ${projectVal}`
-        );
-        const href = `mailto:contact@shiprachauhan.com?subject=${subject}&body=${body}`;
-        if (mailtoAnchor) mailtoAnchor.setAttribute('href', href);
-        if (statusBox) statusBox.classList.add('is-visible');
-        window.location.href = href;
+        const data = new FormData(form);
+        data.set('full_name', nameVal); data.set('phone', phoneVal); data.set('email', emailVal);
+        data.set('project_name', projectVal); data.set('selected_service', 'Callback Request'); data.set('message', 'Callback request');
+        const button = form.querySelector('[type="submit"]'); if (button) button.disabled = true;
+        try {
+          await submitPublicEnquiry('callback-popup', data);
+          if (statusBox) {
+            statusBox.textContent = 'Thank you. Your callback request has been saved successfully.';
+            statusBox.classList.add('is-visible');
+          }
+          form.reset();
+        } catch (error) {
+          if (statusBox) { statusBox.textContent = error.message || 'We could not save your request. Please try again in a moment.'; statusBox.classList.add('is-visible'); }
+        } finally { if (button) button.disabled = false; }
       }
     });
   };
@@ -714,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const faqAnswers = [
       {
         label: 'SEO Services',
-        answer: 'Shipra Chauhan offers Technical SEO, On-Page SEO, Off-Page SEO & Link Building, Local SEO & GBP Optimization, Ecommerce SEO, and Generative Engine Optimization (GEO).'
+        answer: 'Shipra Chauhan offers On-Page SEO, Technical SEO, Off-Page SEO, Local SEO, E-commerce SEO, and GEO Services.'
       },
       {
         label: 'Free SEO Audit',
@@ -815,9 +876,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 16. Inline Contact / Enquiry Forms (After FAQ, Before Footer on All Pages)
-  document.querySelectorAll('.sc-inline-enquiry-form').forEach((form) => {
+  document.querySelectorAll('.sc-inline-enquiry-form').forEach((form, formIndex) => {
+    const formId = `inline-${formIndex + 1}`;
     const statusBox = form.querySelector('.sc-inline-status');
-    const mailtoAnchor = form.querySelector('.sc-inline-mailto');
 
     const setInlineError = (input, msg) => {
       const group = input.closest('.form-group');
@@ -830,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
       field.addEventListener('input', () => setInlineError(field, ''));
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameInput = form.querySelector('[name="fullName"]');
       const phoneInput = form.querySelector('[name="phoneNumber"]');
@@ -872,21 +933,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (valid) {
-        const subject = encodeURIComponent(`SEO & GEO Enquiry — ${projectVal} (${nameVal})`);
-        const body = encodeURIComponent(
-          `Full Name: ${nameVal}\n` +
-          `Phone Number: ${phoneVal}\n` +
-          `Email Address: ${emailVal}\n` +
-          `Project Name: ${projectVal}\n` +
-          `Message / Query:\n${msgVal}`
-        );
-        const href = `mailto:contact@shiprachauhan.com?subject=${subject}&body=${body}`;
-        if (mailtoAnchor) mailtoAnchor.setAttribute('href', href);
-        if (statusBox) {
-          statusBox.classList.add('is-visible');
-          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        window.location.href = href;
+        const data = new FormData(form);
+        data.set('full_name', nameVal); data.set('phone', phoneVal); data.set('email', emailVal);
+        data.set('project_name', projectVal); data.set('message', msgVal); data.set('selected_service', '');
+        data.set('selected_service', form.querySelector('[name="interest"]')?.value || '');
+        const button = form.querySelector('[type="submit"]'); if (button) button.disabled = true;
+        try {
+          await submitPublicEnquiry(formId, data);
+          if (statusBox) {
+            statusBox.textContent = 'Thank you. Your enquiry has been saved and submitted successfully.';
+            statusBox.classList.add('is-visible');
+            statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          Array.from(form.elements).forEach((field) => { if (field.name !== 'csrf_token' && field.name !== 'form_key' && field.name !== 'form_id' && field.name !== 'return_to') field.value = ''; });
+        } catch (error) {
+          if (statusBox) { statusBox.textContent = error.message || 'We could not save your enquiry. Please try again or email contact@shiprachauhan.com.'; statusBox.classList.add('is-visible'); }
+        } finally { if (button) button.disabled = false; }
       }
     });
   });
@@ -969,9 +1031,6 @@ document.addEventListener('DOMContentLoaded', () => {
       addClass(serviceCards, 'sc-glow-border');
       addClass(serviceCards, 'sc-depth-card');
       setAnimCycle(serviceCards, ['rotate-in', 'depth-zoom', 'flip-y', 'zoom-in']);
-    } else if (['content-optimization', 'keyword-research', 'search-engine-optimization', 'website-seo-audit'].includes(pageId)) {
-      addClass(serviceCards, 'sc-depth-card');
-      setAnimCycle(serviceCards, ['fade-up', 'depth-zoom', 'rotate-in', 'flip-x']);
     } else if (pageId === 'blog') {
       const blogCards = Array.from(document.querySelectorAll('.blog-card'));
       blogCards.forEach((card, idx) => {
@@ -985,6 +1044,67 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       setAnimCycle(blogCards, ['fade-up', 'zoom-in', 'flip-y', 'depth-zoom', 'fade-right', 'fade-left']);
     } else if (pageId === 'blog-detail') {
+      const tocToggle = document.querySelector('.article-toc__toggle');
+      const tocList = document.querySelector('.article-toc__list');
+      if (tocToggle && tocList) {
+        const syncTocForViewport = () => {
+          if (window.innerWidth >= 1024) {
+            tocToggle.setAttribute('aria-expanded', 'true');
+            tocList.hidden = false;
+          } else if (!tocToggle.dataset.userToggled) {
+            tocToggle.setAttribute('aria-expanded', 'false');
+            tocList.hidden = true;
+          }
+        };
+        syncTocForViewport();
+        window.addEventListener('resize', syncTocForViewport, { passive: true });
+        tocToggle.addEventListener('click', () => {
+          tocToggle.dataset.userToggled = '1';
+          const isOpen = tocToggle.getAttribute('aria-expanded') === 'true';
+          tocToggle.setAttribute('aria-expanded', String(!isOpen));
+          tocList.hidden = isOpen;
+        });
+        tocList.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const targetId = link.getAttribute('href').slice(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              event.preventDefault();
+              targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+              if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', `#${targetId}`);
+              }
+              if (window.innerWidth < 1024) {
+                tocToggle.setAttribute('aria-expanded', 'false');
+                tocList.hidden = true;
+              }
+            }
+          });
+        });
+      }
+
+      const faqItems = Array.from(document.querySelectorAll('.article-faq-item'));
+      faqItems.forEach((item) => {
+        const btn = item.querySelector('.article-faq__btn');
+        const panel = item.querySelector('.article-faq__panel');
+        if (!btn || !panel) return;
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          faqItems.forEach((other) => {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.article-faq__btn');
+            const otherPanel = other.querySelector('.article-faq__panel');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherPanel) otherPanel.hidden = true;
+          });
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            panel.hidden = false;
+          }
+        });
+      });
+
       const blocks = Array.from(document.querySelectorAll('.article-prose > h2, .article-prose > h3'));
       setAnimCycle(blocks, ['fade-up', 'fade-left']);
       blocks.forEach((el) => {
@@ -1309,12 +1429,12 @@ document.addEventListener('DOMContentLoaded', () => {
       floatWrap.className = 'sc-floating-contacts';
       floatWrap.setAttribute('aria-label', 'Direct Contact Actions');
       floatWrap.innerHTML = `
-        <a href="https://wa.me/919718159724" target="_blank" rel="noopener noreferrer" class="sc-float-btn sc-float-btn--wa" aria-label="Chat on WhatsApp (+91 97181 59724)" title="Chat on WhatsApp">
+        <a href="https://wa.me/919718159724" target="_blank" rel="noopener noreferrer" class="sc-float-btn sc-float-btn--wa" aria-label="WhatsApp">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.58 1.97 1.09.97 2.01 1.27 2.3 1.41.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
           </svg>
         </a>
-        <a href="tel:+919718159724" class="sc-float-btn sc-float-btn--phone" aria-label="Call +91 97181 59724" title="Call +91 97181 59724">
+        <a href="tel:+919718159724" class="sc-float-btn sc-float-btn--phone" aria-label="Call">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
@@ -1372,3 +1492,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 });
+
+
+

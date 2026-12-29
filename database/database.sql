@@ -1,0 +1,78 @@
+CREATE DATABASE IF NOT EXISTS shipra_seo_website CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE shipra_seo_website;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  is_super_admin TINYINT(1) NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admin_permissions (
+  admin_id BIGINT UNSIGNED NOT NULL,
+  permission ENUM('contact_enquiries','blog_management') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (admin_id, permission),
+  CONSTRAINT fk_permissions_admin FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS contact_enquiries (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(160) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  has_website TINYINT(1) NULL DEFAULT NULL,
+  website_url VARCHAR(500) NOT NULL DEFAULT '',
+  project_name VARCHAR(200) NOT NULL,
+  selected_service VARCHAR(190) NOT NULL DEFAULT '',
+  message TEXT NOT NULL,
+  form_source VARCHAR(40) NOT NULL DEFAULT 'contact',
+  status ENUM('New','Contacted','Completed') NOT NULL DEFAULT 'New',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_enquiries_created (created_at), INDEX idx_enquiries_status (status),
+  INDEX idx_enquiries_name (full_name), INDEX idx_enquiries_email (email), INDEX idx_enquiries_phone (phone)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS blogs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(240) NOT NULL,
+  slug VARCHAR(260) NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  content LONGTEXT NOT NULL,
+  category VARCHAR(120) NOT NULL DEFAULT '',
+  tags VARCHAR(500) NOT NULL DEFAULT '',
+  author_name VARCHAR(160) NOT NULL,
+  featured_image VARCHAR(500) DEFAULT NULL,
+  status ENUM('draft','published','unpublished') NOT NULL DEFAULT 'draft',
+  published_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_blogs_status_date (status, published_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS blog_categories (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  slug VARCHAR(140) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_blog_categories_name (name),
+  UNIQUE KEY uq_blog_categories_slug (slug)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS contact_enquiry_reads (
+  enquiry_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_enquiry_reads_enquiry FOREIGN KEY (enquiry_id) REFERENCES contact_enquiries(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admin_settings (
+  setting_key VARCHAR(80) NOT NULL PRIMARY KEY,
+  setting_value TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;

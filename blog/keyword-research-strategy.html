@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>if(window.location.protocol==="file:"){var p=window.location.pathname.replace(/^\/[A-Za-z]:\/website/i,"").replace(/\/index\.html$/i,"/").replace(/\.html$/i,"");window.location.replace("http://localhost/website"+(p||"/")+window.location.search+window.location.hash);}</script>
   <title>Search Intent First: A Modern Approach to Keyword Research | Shipra Chauhan — SEO Blog</title>
   <meta name="description" content="Move beyond raw search volume and map keywords to what your audience actually wants to achieve at every stage." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  
+  <link rel="canonical" href="https://shiprachauhan.com/blog/keyword-research-strategy.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/styles.css?v=3d28" />
+  <link rel="stylesheet" href="../css/styles.css?v=navbar-sharp-20261223" />
 </head>
 <body data-page="blog-detail">
   <header class="site-header">
@@ -35,18 +38,18 @@
 
     <nav class="navbar" aria-label="Main Navigation">
       <div class="container navbar__inner">
-        <a href="../index.html" class="brand">
+        <a href="../" class="brand">
           <span>Shipra Chauhan<span class="brand__sub">SEO Consultant</span></span>
         </a>
         <ul class="nav-menu">
-          <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="../about.html" class="nav-link">About</a></li>
-          <li><a href="../services.html" class="nav-link">Services</a></li>
-          <li><a href="../blog.html" class="nav-link is-active" aria-current="page">Blog</a></li>
-          <li><a href="../contact.html" class="nav-link">Contact</a></li>
+          <li><a href="../" class="nav-link">Home</a></li>
+          <li><a href="../about" class="nav-link">About</a></li>
+          <li class="services-nav-item"><a href="../services" class="nav-link services-overview-link">Services</a><button type="button" class="services-menu-trigger" aria-label="Open services menu" aria-expanded="false" aria-controls="servicesMegaMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><div class="services-mega-menu" id="servicesMegaMenu" hidden><a href="../services/on-page-seo"><span>✦</span><strong>On-Page SEO</strong><small>Content, intent and page optimisation</small></a><a href="../services/technical-seo"><span>⌘</span><strong>Technical SEO</strong><small>Crawlability, speed and site health</small></a><a href="../services/off-page-seo"><span>↗</span><strong>Off-Page SEO</strong><small>Authority and trusted mentions</small></a><a href="../services/local-seo"><span>⌖</span><strong>Local SEO</strong><small>Be found in your service area</small></a><a href="../services/ecommerce-seo"><span>▣</span><strong>E-commerce SEO</strong><small>Product discovery and growth</small></a><a href="../services/geo-services"><span>✧</span><strong>GEO Services</strong><small>Visibility in generative search</small></a></div></li>
+          <li><a href="../blog" class="nav-link is-active" aria-current="page">Blog</a></li>
+          <li><a href="../contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="../contact.html" class="btn btn--primary btn--sm">Let's Connect</a>
+          <a href="../contact" class="btn btn--primary btn--sm">Let's Connect</a>
           <button type="button" class="nav-toggle" aria-label="Open navigation menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
           </button>
@@ -58,13 +61,13 @@
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__links">
-        <a href="../index.html" class="mobile-drawer__link">Home</a>
-        <a href="../about.html" class="mobile-drawer__link">About</a>
-        <a href="../services.html" class="mobile-drawer__link">Services</a>
-        <a href="../blog.html" class="mobile-drawer__link is-active">Blog</a>
-        <a href="../contact.html" class="mobile-drawer__link">Contact</a>
+        <a href="../" class="mobile-drawer__link">Home</a>
+        <a href="../about" class="mobile-drawer__link">About</a>
+        <a href="../services" class="mobile-drawer__link">Services</a>
+        <a href="../blog" class="mobile-drawer__link is-active">Blog</a>
+        <a href="../contact" class="mobile-drawer__link">Contact</a>
       </div>
-      <a href="../contact.html" class="btn btn--primary">Let's Connect</a>
+      <a href="../contact" class="btn btn--primary">Let's Connect</a>
     </div>
   </div>
 
@@ -72,9 +75,9 @@
     <section class="page-hero">
       <div class="container article-layout">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
+          <a href="../">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../blog.html">Blog</a>
+          <a href="../blog">Blog</a>
           <span aria-hidden="true">/</span>
           <span>Keyword Strategy</span>
         </nav>
@@ -93,15 +96,24 @@
         <img decoding="async" loading="lazy" height="360" width="540" src="../assets/images/seo-workspace.webp" alt="Search Intent First: A Modern Approach to Keyword Research" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:34px;border:1px solid var(--border-cream);" />
         <h2>1. Understand the Four Types of Search Intent</h2>
         <p>Every query falls into informational, navigational, commercial investigation, or transactional intent. Matching the wrong page format to an intent is one of the most common reasons well-written pages fail to rank.</p>
+        <p>Start by asking what a person is trying to accomplish. Someone searching “what is technical SEO” is probably looking for an explanation, while “technical SEO consultant” suggests they are comparing providers. A query such as “hire technical SEO consultant” is closer to a decision. These searches may share words, but they call for different pages. A clear guide can serve the first reader, a service page can help the second compare scope, and a contact route can help the third take action. This is why keyword lists should be grouped by purpose rather than treated as a checklist of phrases to repeat.</p>
+        <p>Intent is not always obvious from the wording. “Best accounting software” could mean a person wants a shortlist, a comparison, or a specific product review. Look at the rest of the query and the person’s likely next step. If the topic has several intents, decide whether one page can answer them in a natural order or whether separate pages are more useful. Avoid forcing a transactional pitch into an educational article just because the phrase has attractive volume.</p>
         <h2>2. Inspect Live Search Results</h2>
         <p>The best clue for what Google expects is the current first page. Look at whether top results are in-depth guides, comparison pages, or dedicated service pages before drafting content.</p>
+        <p>Review more than the titles. Note the format, detail, freshness and questions answered by the pages that appear. Are the results local businesses, product pages, videos, forums or step-by-step guides? A result page dominated by comparison tables is a sign that searchers want help weighing options. If most results are local listings, a national article may not meet the need. Search results are evidence of what people are being shown, not instructions to copy competitors. Look for a gap you can fill with first-hand knowledge, clearer explanations or a more useful example.</p>
+        <p>Search results can vary by place, device and time, so do not overreact to one manual check. Compare several relevant queries and review Search Console data once the page is live. If the page is receiving impressions for a different intent than expected, revisit its angle before adding more keywords. A simple note of the query, likely task and suitable page format can keep a content brief focused and help editors explain why a particular format was chosen.</p>
         <h2>3. Build Connected Topic Clusters</h2>
         <p>Group related subtopics around a core pillar page and connect them with descriptive internal links. This signals topical depth without creating competing pages for the same keyword.</p>
+        <p>A cluster should follow real questions, not a rigid diagram. A guide about keyword research might link to separate resources on search intent, competitor review and prioritisation. Each supporting page should have a distinct job and answer its own question well. The main guide can introduce the broader process and point readers to deeper explanations when they need them. Use links where they help a person continue, with anchor text that describes the destination clearly. Do not create separate pages for tiny wording variations if one strong page can serve the same audience.</p>
+        <p>Map existing content before commissioning new articles. A site may already have two pages trying to answer the same query, or an older resource that can be improved. Updating a useful page is often better than publishing a near-copy. Clusters also make internal linking easier to maintain: when a new supporting article is published, add links from the relevant guide and any closely related page. This gives readers a route through the subject and helps the team see where information is missing.</p>
         <h2>4. Prioritize Business Relevance</h2>
         <p>A lower-volume keyword with clear buyer intent often drives far more value than a broad, high-volume term with vague intent.</p>
+        <p>Assess a phrase against the people the business can genuinely help. Consider whether the service is offered, whether the visitor is in the right market, how competitive the result is and what action a useful visit could lead to. A specialist may receive more qualified enquiries from a focused term than from a broad phrase that attracts students, job seekers and unrelated audiences. Search volume is an estimate, not a forecast of leads. Use it alongside business knowledge, past enquiries and the quality of the pages already ranking.</p>
+        <p>Prioritisation also helps a team make realistic choices. You may find dozens of promising topics, but time and expertise are limited. Start with pages connected to important services and genuine customer questions. Write down why each topic matters and what a visitor should be able to do after reading. Then review results after publication: useful visits, enquiries and engagement can show whether the page is reaching the right people. Keyword research is most valuable when it guides better decisions, not when it produces a longer spreadsheet.</p>
+        <p><strong>Conclusion:</strong> Choose topics by understanding the searcher’s task, checking the result page, connecting related questions and weighing real business value. That process leads to content people can use and gives a site a more coherent search strategy.</p>
         <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--border-cream);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
-          <a href="../blog.html" class="btn btn--secondary">&larr; Back to All Articles</a>
-          <a href="../contact.html" class="btn btn--primary">Discuss Your SEO Strategy</a>
+          <a href="../blog" class="btn btn--secondary">&larr; Back to All Articles</a>
+          <a href="../contact" class="btn btn--primary">Discuss Your SEO Strategy</a>
         </div>
       </div>
     </section>
@@ -114,8 +126,8 @@
             <p class="cta-box__desc">Let's turn these insights into measurable organic growth for your website.</p>
           </div>
           <div class="cta-box__actions">
-            <a href="../contact.html" class="btn btn--white">Book a Consultation</a>
-            <a href="../contact.html" class="btn btn--outline-white">Contact Me</a>
+            <a href="../contact" class="btn btn--white">Book a Consultation</a>
+            <a href="../contact" class="btn btn--outline-white">Contact Me</a>
           </div>
         </div>
       </div>
@@ -306,7 +318,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand footer-brand">
+          <a href="../" class="brand footer-brand">
             <span>Shipra Chauhan<span class="brand__sub" style="color:#FCE4EC;">SEO Consultant</span></span>
           </a>
           <p class="footer-desc">Helping businesses build strong search foundations, attract high-intent organic traffic, and grow sustainably through smart SEO strategies.</p>
@@ -314,21 +326,22 @@
         <div>
           <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../about.html">About</a></li>
-            <li><a href="../services.html">Services</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../">Home</a></li>
+            <li><a href="../about">About</a></li>
+            <li><a href="../services">Services</a></li>
+            <li><a href="../blog">Blog</a></li>
+            <li><a href="../contact">Contact</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer-heading">SEO Services</h3>
           <ul class="footer-links">
-            <li><a href="../services/search-engine-optimization.html">Search Engine Optimization</a></li>
-            <li><a href="../services/technical-seo.html">Technical SEO</a></li>
-            <li><a href="../services/on-page-seo.html">On-Page SEO</a></li>
-            <li><a href="../services/keyword-research.html">Keyword Research</a></li>
-            <li><a href="../services/website-seo-audit.html">Website SEO Audit</a></li>
+            <li><a href="../services/on-page-seo">On-Page SEO</a></li>
+            <li><a href="../services/technical-seo">Technical SEO</a></li>
+            <li><a href="../services/off-page-seo">Off-Page SEO</a></li>
+            <li><a href="../services/local-seo">Local SEO</a></li>
+            <li><a href="../services/ecommerce-seo">E-commerce SEO</a></li>
+            <li><a href="../services/geo-services">GEO Services</a></li>
           </ul>
         </div>
         <div>
@@ -351,6 +364,9 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
 
-  <script src="../js/main.js?v=3d35" defer></script>
+  <script src="../js/main.js?v=services-movedown-20261223" defer></script>
 </body>
 </html>
+
+
+
