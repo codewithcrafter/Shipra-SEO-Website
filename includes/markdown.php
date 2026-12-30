@@ -258,6 +258,11 @@ function markdown_dom_collect_slots(DOMElement $sectionEl): array
                 $skip = true;
                 break;
             }
+            $pCls = $parent->getAttribute('class');
+            if (str_contains($pCls, 'sc-book-showcase') || str_contains($pCls, 'sc-flip-page') || str_contains($pCls, 'other-services-grid') || str_contains($pCls, 'other-service-card')) {
+                $skip = true;
+                break;
+            }
             if ($parent === $sectionEl) {
                 break;
             }
@@ -451,6 +456,9 @@ function render_markdown_page(string $pageKey, string $baseDir): string
 
     $parsed = markdown_parse_sections($mdContent);
     $hasSectionMarkers = (bool)($parsed['sections'] || $parsed['extra']);
+    if (!$hasSectionMarkers) {
+        return $fullHtml;
+    }
 
     $dom = new DOMDocument('1.0', 'UTF-8');
     $prevUseErrors = libxml_use_internal_errors(true);
@@ -463,43 +471,7 @@ function render_markdown_page(string $pageKey, string $baseDir): string
         return $fullHtml;
     }
 
-    if (!$hasSectionMarkers) {
-        // Format B: plain Markdown file (with optional ## Content section)
-        $bodyMd = $mdContent;
-        if (preg_match('/^##\s+Content\s*$/im', $mdContent, $cm, PREG_OFFSET_CAPTURE)) {
-            $bodyMd = substr($mdContent, $cm[0][1] + strlen($cm[0][0]));
-        }
-        $blocks = markdown_parse_section_blocks($bodyMd);
-        $byType = ['h1' => [], 'h2' => [], 'h3' => [], 'h4' => [], 'p' => [], 'li' => []];
-        foreach ($blocks as $b) {
-            if ($b['type'] === 'heading') {
-                $k = 'h' . min(4, max(1, (int)$b['level']));
-                $byType[$k][] = $b['text'];
-            } elseif ($b['type'] === 'list_item') {
-                $byType['li'][] = $b['text'];
-            } elseif ($b['type'] === 'paragraph') {
-                $t = trim($b['text']);
-                // Skip eyebrow labels (e.g. "01 // ...") and standalone CTA button links ("[Label](url)")
-                if (preg_match('/^\d{2}\s*\/\//', $t) || preg_match('/^\[[^\]]+\]\([^)]+\)$/', $t)) {
-                    continue;
-                }
-                $byType['p'][] = $t;
-            }
-        }
-        $idx = ['h1' => 0, 'h2' => 0, 'h3' => 0, 'h4' => 0, 'p' => 0, 'li' => 0];
-        foreach (markdown_collect_top_sections($root) as $child) {
-            foreach (markdown_dom_collect_slots($child) as $slot) {
-                $tag = strtolower($slot['node']->tagName);
-                if (!isset($byType[$tag])) {
-                    continue;
-                }
-                if ($idx[$tag] < count($byType[$tag])) {
-                    markdown_replace_slot_content($slot['node'], $byType[$tag][$idx[$tag]]);
-                    $idx[$tag]++;
-                }
-            }
-        }
-    } else {
+    {
         $sectionIdx = 0;
     foreach (markdown_collect_top_sections($root) as $child) {
         $sectionIdx++;
