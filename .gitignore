@@ -1,3 +1,4 @@
 /config/config.php
+/config/google_places.local.php
 /uploads/blogs/*
 !/uploads/blogs/.htaccess

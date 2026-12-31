@@ -5,4 +5,4 @@ Disallow: /config/
 Disallow: /includes/
 Disallow: /database/
 
-Sitemap: https://shiprachauhan.in/sitemap.xml
+Sitemap: https://demo.shiprachauhan.in/sitemap.xml

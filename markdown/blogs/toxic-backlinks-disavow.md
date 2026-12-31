@@ -1,11 +1,10 @@
 # Toxic Backlinks Disavow Guide: How to Identify and Disavow Them Safely
 
-* Original page: https://shiprachauhan.in/blog/toxic-backlinks-disavow
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/toxic-backlinks-disavow
+* Original page: https://demo.shiprachauhan.in/blog/toxic-backlinks-disavow
+* Canonical URL: https://demo.shiprachauhan.in/blog/toxic-backlinks-disavow
 * Published on: 2026-10-07
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/seo-workspace.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/seo-workspace.webp
 
 ## Summary
 

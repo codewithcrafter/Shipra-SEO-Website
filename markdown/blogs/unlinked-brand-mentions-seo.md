@@ -1,11 +1,10 @@
 # Unlinked Brand Mentions SEO: How Brand Mentions Without Links Still Help
 
-* Original page: https://shiprachauhan.in/blog/unlinked-brand-mentions-seo
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/unlinked-brand-mentions-seo
+* Original page: https://demo.shiprachauhan.in/blog/unlinked-brand-mentions-seo
+* Canonical URL: https://demo.shiprachauhan.in/blog/unlinked-brand-mentions-seo
 * Published on: 2026-10-06
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/blog-seo-strategy.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/blog-seo-strategy.webp
 
 ## Summary
 

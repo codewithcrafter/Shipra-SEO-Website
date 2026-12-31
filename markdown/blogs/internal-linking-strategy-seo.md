@@ -1,11 +1,10 @@
 # Internal Linking Strategy SEO: How Many Links Is Too Many on One Page
 
-* Original page: https://shiprachauhan.in/blog/internal-linking-strategy-seo
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/internal-linking-strategy-seo
+* Original page: https://demo.shiprachauhan.in/blog/internal-linking-strategy-seo
+* Canonical URL: https://demo.shiprachauhan.in/blog/internal-linking-strategy-seo
 * Published on: 2026-10-03
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/seo-workspace.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/seo-workspace.webp
 
 ## Summary
 

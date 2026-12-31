@@ -435,7 +435,7 @@ function render_markdown_page(string $pageKey, string $baseDir): string
     // Fix relative asset/link paths when serving /services/* via root page.php
     // (Browser URL is /services/on-page-seo so relative ../ paths already resolve cleanly.)
 
-    if (!is_file($markdownPath)) {
+    if (in_array($pageKey, ['home', 'contact'], true) || !is_file($markdownPath)) {
         return $fullHtml;
     }
 

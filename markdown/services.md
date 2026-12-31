@@ -1,7 +1,7 @@
 # SEO & GEO Services
 
-* Original page: https://shiprachauhan.in/services
-* Page type: Web page
+* Original page: https://demo.shiprachauhan.in/services
+* Canonical URL: https://demo.shiprachauhan.in/services
 
 ## Summary
 
@@ -21,7 +21,7 @@ Page-Level & Semantic Authority
 
 On-page SEO is where search intent meets content. This means optimizing title tags, meta descriptions, header structure, internal linking, and content depth so each page is built to answer what the searcher actually wants — not just to include a keyword.
 
-[Explore Service →](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service →](https://demo.shiprachauhan.in/services/on-page-seo)
 
 Crawlability & Core Web Vitals
 
@@ -29,7 +29,7 @@ Crawlability & Core Web Vitals
 
 Before any content or link-building work begins, the site itself needs to be crawlable, fast, and structured in a way search engines can understand. Technical SEO covers site speed, mobile usability, indexing issues, broken links, duplicate content, XML sitemaps, and structured data markup.
 
-[Explore Service →](https://shiprachauhan.in/services/technical-seo)
+[Explore Service →](https://demo.shiprachauhan.in/services/technical-seo)
 
 Authority & Digital PR
 
@@ -37,7 +37,7 @@ Authority & Digital PR
 
 Off-page SEO is about earning signals of trust from outside your own website — primarily through backlinks from relevant, credible sources. Link building strategy should always tie back to relevance — the sites linking to you should make sense in the context of your industry and location.
 
-[Explore Service →](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service →](https://demo.shiprachauhan.in/services/off-page-seo)
 
 Google Business Profile & Map Pack
 
@@ -45,7 +45,7 @@ Google Business Profile & Map Pack
 
 Strengthen Google Business Profile visibility, local citations, NAP consistency, and location-specific landing pages to capture nearby customers.
 
-[Explore Service →](https://shiprachauhan.in/services/local-seo)
+[Explore Service →](https://demo.shiprachauhan.in/services/local-seo)
 
 Catalog Scale & Revenue
 
@@ -53,7 +53,7 @@ Catalog Scale & Revenue
 
 Resolve product duplication, category cannibalization, and faceted navigation issues while optimizing category and product pages for transactional search intent.
 
-[Explore Service →](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service →](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 AI Overviews & Citability
 
@@ -61,13 +61,13 @@ AI Overviews & Citability
 
 Structure content so Google's AI Overviews, ChatGPT, and Perplexity can understand, trust, and cite your brand with verifiable E-E-A-T signals.
 
-[Explore Service →](https://shiprachauhan.in/services/geo-services)
+[Explore Service →](https://demo.shiprachauhan.in/services/geo-services)
 
 ## Ready to Improve Your Website's Visibility?
 
 Connect directly with Shipra Chauhan to evaluate your organic search performance and technical health.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Services FAQ
 
@@ -75,7 +75,7 @@ Services FAQ
 
 Complete answers covering On-Page SEO, Technical SEO, Off-Page Link Building, Local SEO, E-commerce SEO, and Generative Engine Optimization.
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 What is the difference between On-Page SEO and Technical SEO?
 
@@ -185,7 +185,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Technical SEO
 
@@ -193,7 +193,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Off-Page SEO
 
@@ -201,7 +201,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### Local SEO
 
@@ -209,7 +209,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### E-commerce SEO
 
@@ -217,7 +217,7 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ### GEO Services
 
@@ -225,7 +225,7 @@ Product and category page optimization, faceted navigation control, crawl budget
 
 Generative Engine Optimization structuring E-E-A-T content for Google AI Overviews, ChatGPT, and Perplexity citations.
 
-[Explore Service](https://shiprachauhan.in/services/geo-services)
+[Explore Service](https://demo.shiprachauhan.in/services/geo-services)
 
 Direct Enquiry
 
@@ -233,20 +233,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services

@@ -1,7 +1,7 @@
 # Local SEO
 
-* Original page: https://shiprachauhan.in/services/local-seo
-* Page type: Service Page
+* Original page: https://demo.shiprachauhan.in/services/local-seo
+* Canonical URL: https://demo.shiprachauhan.in/services/local-seo
 
 ## Summary
 
@@ -17,7 +17,7 @@ Ranking in the Google Map Pack decides whether a "near me" search turns into a p
 
 This page breaks down exactly what goes into that work, what it costs to run properly, and how to tell if a local SEO campaign is actually moving the needle.
 
-[Book GBP Optimization →](https://shiprachauhan.in/contact)
+[Book GBP Optimization →](https://demo.shiprachauhan.in/contact)
 
 Profile Foundations
 
@@ -143,7 +143,7 @@ Service FAQ
 
 Common questions about scope, implementation, and expectations for this service.
 
-[Ask a Question](https://shiprachauhan.in/contact)
+[Ask a Question](https://demo.shiprachauhan.in/contact)
 
 How does Local SEO help businesses in Delhi NCR rank in map results?
 
@@ -181,7 +181,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Technical SEO
 
@@ -189,7 +189,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Off-Page SEO
 
@@ -197,7 +197,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### E-commerce SEO
 
@@ -205,7 +205,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ### GEO Services
 
@@ -213,13 +213,13 @@ Product and category page optimization, faceted navigation control, crawl budget
 
 Generative Engine Optimization structuring E-E-A-T content for Google AI Overviews, ChatGPT, and Perplexity citations.
 
-[Explore Service](https://shiprachauhan.in/services/geo-services)
+[Explore Service](https://demo.shiprachauhan.in/services/geo-services)
 
 ## Ready to Improve Your Website's Visibility?
 
 Let's talk about how Local SEO can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -227,20 +227,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/local-seo

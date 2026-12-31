@@ -1,11 +1,10 @@
 # Title Tag and Meta Description Best Practices for 2026 Search Results
 
-* Original page: https://shiprachauhan.in/blog/title-tag-optimization-best-practices
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/title-tag-optimization-best-practices
+* Original page: https://demo.shiprachauhan.in/blog/title-tag-optimization-best-practices
+* Canonical URL: https://demo.shiprachauhan.in/blog/title-tag-optimization-best-practices
 * Published on: 2026-10-04
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/blog-seo-strategy.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/blog-seo-strategy.webp
 
 ## Summary
 

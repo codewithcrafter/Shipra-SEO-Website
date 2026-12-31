@@ -44,6 +44,11 @@ RewriteRule ^blog/([a-z0-9-]+)\.md$ blog-markdown.php?slug=$1 [L]
 RewriteRule ^blog/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [QSA,L]
 RewriteRule ^blog-detail/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [QSA,L]
 
+# Enable Gzip compression for text assets
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml text/markdown
+</IfModule>
+
 # Static asset browser caching for faster repeat page loads
 <IfModule mod_headers.c>
   <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico|woff2?)$">
@@ -53,3 +58,14 @@ RewriteRule ^blog-detail/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [QSA,L]
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
+
+# Serve public Markdown reference documents using their correct MIME type.
+AddType text/markdown .md
+
+# UTF-8 plain text for the LLM page index only.
+<Files "llms.txt">
+    AddType "text/plain; charset=UTF-8" .txt
+    <IfModule mod_headers.c>
+        Header set Content-Type "text/plain; charset=UTF-8"
+    </IfModule>
+</Files>

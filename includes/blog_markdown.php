@@ -6,7 +6,9 @@ declare(strict_types=1);
  * Scoped strictly to blog articles.
  */
 
-const BLOG_PROD_ORIGIN = 'https://shiprachauhan.in';
+require_once __DIR__ . '/../config/site.php';
+
+require_once __DIR__ . '/markdown_cleanup.php';
 
 function blog_html_to_markdown(string $html): string
 {
@@ -27,6 +29,7 @@ function blog_html_to_markdown(string $html): string
     }
 
     $blocks = [];
+    seo_md_remove_ui_nodes($root);
     foreach ($root->childNodes as $child) {
         $md = blog_dom_block_to_md($child);
         if ($md !== '') {
@@ -227,9 +230,9 @@ function blog_build_markdown(array $row): string
     $publishedDate = $rawDate !== '' ? date('Y-m-d', strtotime($rawDate)) : date('Y-m-d');
     $featured = trim((string)($row['featured_image'] ?? ''));
     $featuredUrl = $featured !== ''
-        ? (preg_match('#^https?://#i', $featured) ? $featured : BLOG_PROD_ORIGIN . '/' . ltrim($featured, '/'))
+        ? (preg_match('#^https?://#i', $featured) ? $featured : SITE_URL . '/' . ltrim($featured, '/'))
         : 'None';
-    $canonical = BLOG_PROD_ORIGIN . '/blog/' . $slug;
+    $canonical = SITE_URL . '/blog/' . $slug;
 
     $contentMd = blog_html_to_markdown((string)($row['content'] ?? ''));
     $faqs = blog_article_faqs_for_slug($slug);
@@ -238,7 +241,6 @@ function blog_build_markdown(array $row): string
         '# ' . $title,
         '',
         '* Original page: ' . $canonical,
-        '* Page type: Blog',
         '* Canonical URL: ' . $canonical,
         '* Published on: ' . $publishedDate,
         '* Author: ' . $author,
@@ -264,7 +266,7 @@ function blog_build_markdown(array $row): string
         }
     }
 
-    return implode("\n", $lines) . "\n";
+    return site_rebase_text(implode("\n", $lines) . "\n");
 }
 
 function blog_sync_all(PDO $pdo, string $baseDir, ?string $oldSlug = null): void
@@ -328,7 +330,7 @@ function blog_sync_sitemap(string $baseDir, array $published): void
     }
 
     $ns = $urlset->namespaceURI ?: 'http://www.sitemaps.org/schemas/sitemap/0.9';
-    $blogPrefix = BLOG_PROD_ORIGIN . '/blog/';
+    $blogPrefix = SITE_URL . '/blog/';
 
     // Remove only existing individual blog article <url> nodes, preserving all non-blog URLs and /blog listing
     $toRemove = [];
@@ -348,14 +350,14 @@ function blog_sync_sitemap(string $baseDir, array $published): void
         $urlset->removeChild($node);
     }
 
-    // Find <url> for https://shiprachauhan.in/contact so we insert blog articles right before it (or append at end)
+    // Find <url> for the configured contact URL so we insert blog articles right before it (or append at end)
     $contactNode = null;
     foreach ($urlset->childNodes as $child) {
         if (!$child instanceof DOMElement || $child->localName !== 'url') {
             continue;
         }
         $locs = $child->getElementsByTagName('loc');
-        if ($locs->length > 0 && trim((string)$locs->item(0)->textContent) === BLOG_PROD_ORIGIN . '/contact') {
+        if ($locs->length > 0 && trim((string)$locs->item(0)->textContent) === SITE_URL . '/contact') {
             $contactNode = $child;
             break;
         }
@@ -396,7 +398,7 @@ function blog_sync_llms(string $baseDir, array $published): void
     }
 
     $content = (string)file_get_contents($llmsPath);
-    $blogListingPattern = '/(- \[[^\]]+\]\(https:\/\/shiprachauhan\.in\/blog\):[^\r\n]*\r?\n)(.*?)(\r?\n## Contact)/s';
+    $blogListingPattern = '/(- \[[^\]]+\]\(' . preg_quote(SITE_URL, '/') . '\/blog\):[^\r\n]*\r?\n)(.*?)(\r?\n## Contact)/s';
 
     $blogLines = [];
     $seen = [];
@@ -408,7 +410,7 @@ function blog_sync_llms(string $baseDir, array $published): void
         $seen[$slug] = true;
         $title = str_replace(["\r", "\n"], ' ', trim((string)$row['title']));
         $desc = str_replace(["\r", "\n"], ' ', trim((string)$row['description']));
-        $blogLines[] = '- [' . $title . '](' . BLOG_PROD_ORIGIN . '/blog/' . $slug . '): ' . $desc;
+        $blogLines[] = '- [' . $title . '](' . SITE_URL . '/blog/' . $slug . '): ' . $desc;
     }
 
     $replacementBlock = implode("\n", $blogLines) . "\n";
@@ -420,7 +422,7 @@ function blog_sync_llms(string $baseDir, array $published): void
             1
         );
         if (is_string($updated)) {
-            file_put_contents($llmsPath, $updated);
+            file_put_contents($llmsPath, site_update_markdown_index($updated, $published));
         }
     }
 }

@@ -11,4 +11,6 @@ if (!isset($map[$pageKey])) {
 }
 
 header('Content-Type: text/html; charset=UTF-8');
-echo render_markdown_page($pageKey, __DIR__);
+require_once __DIR__ . '/includes/seo.php';
+$html = render_markdown_page($pageKey, __DIR__);
+echo http_response_code() >= 400 ? $html : seo_render_document($html, site_page_path($pageKey));

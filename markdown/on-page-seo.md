@@ -1,7 +1,7 @@
 # On-Page SEO
 
-* Original page: https://shiprachauhan.in/services/on-page-seo
-* Page type: Service Page
+* Original page: https://demo.shiprachauhan.in/services/on-page-seo
+* Canonical URL: https://demo.shiprachauhan.in/services/on-page-seo
 
 ## Summary
 
@@ -17,7 +17,7 @@ On-page SEO services fix the parts of your website Google reads directly — tit
 
 Most on-page SEO in Delhi still means updating a title tag and calling it done. That misses where rankings actually come from in 2026: how content is structured across a site, how internal links pass authority between related pages, and whether the content answers the query completely enough for both classic search and AI Overviews. This page covers what's included in a proper on-page SEO engagement, how it's structured, and what to expect.
 
-[Secure Your Audit →](https://shiprachauhan.in/contact)
+[Secure Your Audit →](https://demo.shiprachauhan.in/contact)
 
 Page-Level Foundations
 
@@ -89,7 +89,7 @@ Why This Agency
 
 Shipra Chauhan's on-page SEO services are built on the pillar-cluster and SILO architecture principles covered on this page — not a generic checklist applied the same way to every client. Every engagement starts with an audit against the actual site's current structure, not a template.
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 ### Audit before action
 
@@ -123,7 +123,7 @@ On-page SEO pricing depends on the size of the site, the depth of the audit need
 - Current state — how much existing on-page work is usable versus needing to be rebuilt.
 - Engagement type — a one-time optimization pass or an ongoing retainer with regular reporting.
 
-[Book a Free Audit Call →](https://shiprachauhan.in/contact)
+[Book a Free Audit Call →](https://demo.shiprachauhan.in/contact)
 
 Pricing is confirmed after the audit — every site is scoped on its own findings, not a fixed price list.
 
@@ -171,7 +171,7 @@ Explore our additional SEO services and solutions.
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Off-Page SEO
 
@@ -179,7 +179,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### Local SEO
 
@@ -187,7 +187,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### E-commerce SEO
 
@@ -195,7 +195,7 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ### GEO Services
 
@@ -209,7 +209,7 @@ Generative Engine Optimization structuring E-E-A-T content for Google AI Overvie
 
 Let's talk about how On-Page SEO can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/services/geo-services) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/services/geo-services) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -217,20 +217,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/on-page-seo

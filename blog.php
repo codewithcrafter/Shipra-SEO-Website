@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
 $managedPosts = db()->query("SELECT title,slug,description,category,author_name,featured_image,published_at FROM blogs WHERE status='published' ORDER BY published_at DESC")->fetchAll();
+require_once __DIR__ . '/includes/seo.php';
+ob_start(static function(string $html): string { return seo_render_document($html, '/blog'); });
 ?><!DOCTYPE html>
 <html lang="en">
 <head>

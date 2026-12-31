@@ -1,7 +1,7 @@
 # E-commerce SEO
 
-* Original page: https://shiprachauhan.in/services/ecommerce-seo
-* Page type: Service Page
+* Original page: https://demo.shiprachauhan.in/services/ecommerce-seo
+* Canonical URL: https://demo.shiprachauhan.in/services/ecommerce-seo
 
 ## Summary
 
@@ -17,7 +17,7 @@ E-commerce SEO services solve a different problem than regular website SEO — t
 
 Most E-commerce SEO Delhi providers focus on platform basics — schema markup, product titles, category setup — and stop there. What actually determines whether a large store ranks is what happens underneath: whether Google's crawler is wasting its budget on infinite filter-URL combinations, whether out-of-stock products are being handled in a way that doesn't tank rankings, and whether product pages are written to convert, not just to exist. This page covers the full scope.
 
-[Book an E-commerce SEO Audit →](https://shiprachauhan.in/contact)
+[Book an E-commerce SEO Audit →](https://demo.shiprachauhan.in/contact)
 
 Where revenue happens
 
@@ -43,7 +43,7 @@ Structure at scale
 
 Category page SEO is where most large stores lose rankings without realizing it. Ecommerce site structure at scale creates technical problems that don't exist on smaller sites — problems that need to be solved deliberately, not left to default platform behavior.
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 ### Faceted Navigation SEO, URL Filtering & Canonical URL Management
 
@@ -109,7 +109,7 @@ Service FAQ
 
 Common questions about scope, implementation, and expectations for this service.
 
-[Ask a Question](https://shiprachauhan.in/contact)
+[Ask a Question](https://demo.shiprachauhan.in/contact)
 
 What are the biggest Technical SEO challenges for Ecommerce websites?
 
@@ -147,7 +147,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Technical SEO
 
@@ -155,7 +155,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Off-Page SEO
 
@@ -163,7 +163,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### Local SEO
 
@@ -171,7 +171,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### GEO Services
 
@@ -179,13 +179,13 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Generative Engine Optimization structuring E-E-A-T content for Google AI Overviews, ChatGPT, and Perplexity citations.
 
-[Explore Service](https://shiprachauhan.in/services/geo-services)
+[Explore Service](https://demo.shiprachauhan.in/services/geo-services)
 
 ## Ready to Improve Your Website's Visibility?
 
 Let's talk about how E-commerce SEO can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -193,20 +193,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/ecommerce-seo

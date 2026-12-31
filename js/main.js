@@ -68,7 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.prepend(progressBar);
 
   // 2. Fixed & Shrinking Navbar + Progress + Back to Top
+  let navScrollTick = false;
   const handleScroll = () => {
+    navScrollTick = false;
     const y = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? Math.min((y / docHeight) * 100, 100) : 0;
@@ -78,7 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backToTop) backToTop.classList.toggle('is-visible', y > 420);
   };
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (navScrollTick) return;
+    navScrollTick = true;
+    window.requestAnimationFrame(handleScroll);
+  }, { passive: true });
   handleScroll();
 
   if (backToTop) {
@@ -98,10 +104,84 @@ document.addEventListener('DOMContentLoaded', () => {
     '<line x1="18" y1="6" x2="6" y2="18" />' +
     '<line x1="6" y1="6" x2="18" y2="18" /></svg>';
 
+  let setMobileServicesOpen = null;
+  if (mobileDrawer && servicesMenu) {
+    const drawerServicesLink = Array.from(mobileDrawer.querySelectorAll('.mobile-drawer__links a')).find((a) => {
+      const href = (a.getAttribute('href') || '').replace(/\/+$/, '');
+      return href === 'services' || href === '../services' || href.endsWith('/services');
+    });
+    const megaLinks = Array.from(servicesMenu.querySelectorAll('a'));
+    if (drawerServicesLink && megaLinks.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mobile-drawer__services';
+
+      const row = document.createElement('div');
+      row.className = 'mobile-drawer__services-row';
+
+      const servicesTextLink = document.createElement('a');
+      servicesTextLink.href = drawerServicesLink.getAttribute('href') || 'services';
+      servicesTextLink.className = 'mobile-drawer__services-link' + (drawerServicesLink.classList.contains('is-active') ? ' is-active' : '');
+      servicesTextLink.textContent = 'Services';
+      servicesTextLink.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setTimeout(() => {
+          if (setMobileServicesOpen) setMobileServicesOpen(false);
+          toggleDrawer(false);
+        }, 120);
+      });
+
+      const triggerBtn = document.createElement('button');
+      triggerBtn.type = 'button';
+      triggerBtn.className = 'mobile-drawer__services-trigger';
+      triggerBtn.setAttribute('aria-expanded', 'false');
+      triggerBtn.setAttribute('aria-label', 'Toggle services menu');
+      triggerBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+      row.appendChild(servicesTextLink);
+      row.appendChild(triggerBtn);
+
+      const subMenu = document.createElement('div');
+      subMenu.className = 'mobile-drawer__submenu';
+      subMenu.hidden = true;
+
+      megaLinks.forEach((srcLink) => {
+        const subLink = document.createElement('a');
+        subLink.href = srcLink.getAttribute('href') || '#';
+        const labelEl = srcLink.querySelector('strong');
+        const rawLabel = labelEl ? labelEl.textContent : srcLink.textContent;
+        subLink.textContent = rawLabel.replace(/\s+/g, ' ').trim();
+        subLink.className = 'mobile-drawer__sublink';
+        subLink.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setTimeout(() => {
+            setMobileServicesOpen(false);
+            toggleDrawer(false);
+          }, 120);
+        });
+        subMenu.appendChild(subLink);
+      });
+
+      setMobileServicesOpen = (open) => {
+        subMenu.hidden = !open;
+        triggerBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      triggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileServicesOpen(subMenu.hidden);
+      });
+
+      wrap.appendChild(row);
+      wrap.appendChild(subMenu);
+      drawerServicesLink.replaceWith(wrap);
+    }
+  }
+
   const toggleDrawer = (open) => {
     if (!mobileDrawer) return;
     mobileDrawer.classList.toggle('is-open', open);
     mobileDrawer.setAttribute('aria-hidden', String(!open));
+    if (!open && setMobileServicesOpen) setMobileServicesOpen(false);
     if (navToggle) {
       navToggle.setAttribute('aria-expanded', String(open));
       navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
@@ -1178,10 +1258,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // B: Scroll-Controlled Vertical Diary-Style 3D Page-Flip (services.html)
+    // B: Scroll-Controlled & Touch-Enabled Vertical Diary-Style 3D Page-Flip (services.html)
     const bookFlip = document.getElementById('scPageFlip');
     const diaryTrack = document.getElementById('scDiaryTrack');
     if (bookFlip) {
+      const bookRight = bookFlip.querySelector('.sc-book-right');
+      const bookStage = bookFlip.querySelector('.sc-book-stage');
       const pages = Array.from(bookFlip.querySelectorAll('.sc-flip-page'));
       const indexBtns = Array.from(bookFlip.querySelectorAll('.sc-book-index__btn'));
       const prevBtn = document.getElementById('scFlipPrev');
@@ -1191,6 +1273,56 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = pages.length;
       let currentPage = 0;
       let scrollTick = false;
+
+      const syncBookHeight = () => {
+        if (!bookStage || !bookRight) return;
+        const isMobileOrTablet = window.innerWidth <= 960;
+        const prevStageMinH = bookStage.style.minHeight;
+        const prevRightMinH = bookRight.style.minHeight;
+        bookStage.style.minHeight = '0px';
+        bookRight.style.minHeight = '0px';
+
+        let maxH = isMobileOrTablet ? 440 : 520;
+        pages.forEach((pg) => {
+          const front = pg.querySelector('.sc-flip-page__front');
+          if (!front) return;
+          const prevPos = pg.style.position;
+          const prevInset = pg.style.inset;
+          const prevH = pg.style.height;
+          const prevFrontPos = front.style.position;
+          const prevFrontInset = front.style.inset;
+          const prevFrontH = front.style.height;
+          pg.style.position = 'relative';
+          pg.style.inset = 'auto';
+          pg.style.height = 'auto';
+          front.style.position = 'relative';
+          front.style.inset = 'auto';
+          front.style.height = 'auto';
+          const h = Math.ceil(Math.max(front.scrollHeight, front.offsetHeight)) + 4;
+          if (h > maxH) maxH = h;
+          pg.style.position = prevPos;
+          pg.style.inset = prevInset;
+          pg.style.height = prevH;
+          front.style.position = prevFrontPos;
+          front.style.inset = prevFrontInset;
+          front.style.height = prevFrontH;
+        });
+
+        const finalStageH = `${maxH}px`;
+        const finalRightH = `${maxH + 18}px`;
+        if (prevStageMinH !== finalStageH) bookStage.style.minHeight = finalStageH;
+        else bookStage.style.minHeight = prevStageMinH;
+        if (prevRightMinH !== finalRightH) bookRight.style.minHeight = finalRightH;
+        else bookRight.style.minHeight = prevRightMinH;
+
+        if (isMobileOrTablet) {
+          const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+          const stickyTopVal = Math.min(72, vh - bookFlip.offsetHeight - 24);
+          bookFlip.style.top = `${stickyTopVal}px`;
+        } else {
+          bookFlip.style.top = '';
+        }
+      };
 
       const dots = pages.map((_, i) => {
         const dot = document.createElement('button');
@@ -1217,11 +1349,13 @@ document.addEventListener('DOMContentLoaded', () => {
         pages.forEach((pg, i) => {
           const isTurned = i < currentPage;
           const isActive = i === currentPage;
+          pg.style.transition = prefersReducedMotion ? 'none' : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
           pg.style.transform = '';
           pg.style.opacity = '';
           pg.classList.toggle('is-turned', isTurned);
           pg.classList.toggle('is-active', isActive);
-          pg.style.zIndex = isTurned ? String(i + 1) : String(total - i + 10);
+          pg.setAttribute('aria-hidden', String(!isActive));
+          pg.style.zIndex = isActive ? String(total + 12) : (isTurned ? String(i + 1) : String(total - i + 10));
         });
         updateIndicators(currentPage);
       };
@@ -1232,33 +1366,70 @@ document.addEventListener('DOMContentLoaded', () => {
           if (Math.abs(window.scrollY - manualScrollY) < 40) return;
           manualSelection = false;
         }
-        if (!diaryTrack || window.innerWidth <= 960 || prefersReducedMotion) return;
+        if (!diaryTrack || prefersReducedMotion) return;
+        const isMobileOrTablet = window.innerWidth <= 960;
+        const stickyTop = isMobileOrTablet ? 72 : 96;
         const rect = diaryTrack.getBoundingClientRect();
-        const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - 96);
-        const scrolled = Math.min(Math.max(0, 96 - rect.top), scrollable);
-        const progress = scrolled / scrollable; // 0..1 across 6 pages (5 flips)
+        const scrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - stickyTop);
+        const scrolled = Math.min(Math.max(0, stickyTop - rect.top), scrollable);
+        const progress = scrolled / scrollable; // 0..1 across all pages
+
+        if (isMobileOrTablet) {
+          const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+          const stickyTopVal = Math.min(72, vh - bookFlip.offsetHeight - 24);
+          if (bookFlip.style.top !== `${stickyTopVal}px`) {
+            bookFlip.style.top = `${stickyTopVal}px`;
+          }
+          const headerEl = document.querySelector('.site-header');
+          const safeTop = headerEl ? Math.max(0, headerEl.getBoundingClientRect().bottom) : 72;
+          const bookTarget = bookRight || bookFlip;
+          const bookRect = bookTarget.getBoundingClientRect();
+          const tol = 6;
+          const fitsInViewport = bookRect.height <= (vh - safeTop + tol);
+          const isCompleteBookVisible = fitsInViewport
+            ? (bookRect.top >= safeTop - tol && bookRect.bottom <= vh + tol)
+            : (bookRect.top <= safeTop + tol && bookRect.bottom >= vh - tol);
+
+          if (!isCompleteBookVisible) return;
+
+          const effectiveStart = stickyTopVal - 16;
+          const mobileScrollable = Math.max(1, diaryTrack.offsetHeight - bookFlip.offsetHeight - stickyTopVal);
+          const mobileScrolled = Math.min(Math.max(0, effectiveStart - rect.top), mobileScrollable);
+          const mobileProgress = mobileScrolled / mobileScrollable;
+          const targetIdx = Math.min(total - 1, Math.max(0, Math.round(mobileProgress * (total - 1))));
+          if (targetIdx !== currentPage) {
+            currentPage = targetIdx;
+            renderDiscreteBook();
+          }
+          return;
+        }
+
         const exactPos = progress * (total - 1);
         const activeIdx = Math.min(total - 1, Math.floor(exactPos + 0.001));
         const frac = exactPos - Math.floor(exactPos);
         currentPage = Math.min(total - 1, Math.round(exactPos));
 
         pages.forEach((pg, i) => {
+          pg.style.transition = '';
           pg.classList.remove('is-turned', 'is-active');
           if (i < activeIdx) {
             pg.classList.add('is-turned');
             pg.style.transform = 'rotateX(176deg) scaleY(0.97)';
             pg.style.opacity = '0';
             pg.style.zIndex = String(i + 1);
+            pg.setAttribute('aria-hidden', 'true');
           } else if (i === activeIdx) {
             pg.classList.add('is-active');
             const angle = activeIdx < total - 1 ? frac * 176 : 0;
             pg.style.transform = `rotateX(${angle.toFixed(1)}deg)`;
             pg.style.opacity = angle > 95 ? String(Math.max(0, 1 - (angle - 95) / 65)) : '1';
             pg.style.zIndex = String(total + 12);
+            pg.setAttribute('aria-hidden', 'false');
           } else {
             pg.style.transform = 'rotateX(0deg)';
             pg.style.opacity = '1';
             pg.style.zIndex = String(total - i + 10);
+            pg.setAttribute('aria-hidden', 'true');
           }
         });
         updateIndicators(currentPage);
@@ -1281,6 +1452,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
+      // Horizontal touch swipe support on the book stage for mobile & tablet
+      if (bookRight) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isHorizontalSwipe = false;
+
+        bookRight.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          isHorizontalSwipe = false;
+        }, { passive: true });
+
+        bookRight.addEventListener('touchmove', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 14) {
+            isHorizontalSwipe = true;
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        bookRight.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (isHorizontalSwipe && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+            flipTo(dx < 0 ? currentPage + 1 : currentPage - 1);
+          }
+        }, { passive: true });
+      }
+
       bookFlip.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') flipTo(currentPage - 1);
         else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') flipTo(currentPage + 1);
@@ -1292,10 +1496,22 @@ document.addEventListener('DOMContentLoaded', () => {
         window.requestAnimationFrame(syncDiaryFromScroll);
       }, { passive: true });
 
+      let resizeTick = false;
       window.addEventListener('resize', () => {
-        if (window.innerWidth <= 960) renderDiscreteBook();
-        else syncDiaryFromScroll();
+        if (resizeTick) return;
+        resizeTick = true;
+        window.requestAnimationFrame(() => {
+          resizeTick = false;
+          syncBookHeight();
+          if (window.innerWidth <= 960) renderDiscreteBook();
+          else syncDiaryFromScroll();
+        });
       }, { passive: true });
+
+      syncBookHeight();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncBookHeight);
+      }
 
       if (window.innerWidth > 960 && !prefersReducedMotion) syncDiaryFromScroll();
       else renderDiscreteBook();
@@ -1491,6 +1707,140 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.25 });
         obs.observe(el);
       });
+    }
+
+    // I: Fetch Genuine Google Places API (New) Reviews on the 7 Service Pages
+    const reviewSection = document.getElementById('client-reviews');
+    const servicePageKeys = new Set([
+      'services',
+      'on-page-seo',
+      'technical-seo',
+      'off-page-seo',
+      'local-seo',
+      'ecommerce-seo',
+      'geo-services',
+    ]);
+    const currentPageKey = document.body.getAttribute('data-page') || '';
+    if (reviewSection && servicePageKeys.has(currentPageKey)) {
+      const headerEl = reviewSection.querySelector('.sc-reviews-header');
+      const gridEl = reviewSection.querySelector('.sc-reviews-grid');
+      if (headerEl && gridEl) {
+        const statusEl = document.createElement('p');
+        statusEl.className = 'sc-reviews-status';
+        statusEl.setAttribute('aria-live', 'polite');
+        statusEl.textContent = 'Loading verified Google reviews...';
+        headerEl.appendChild(statusEl);
+
+        const formatReviewDate = (rev) => {
+          if (rev.relativeTime) return rev.relativeTime;
+          if (rev.publishTime) {
+            const d = new Date(rev.publishTime);
+            if (!Number.isNaN(d.getTime())) {
+              return d.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+            }
+          }
+          return 'Google Review';
+        };
+
+        const renderStars = (rating) => {
+          const n = Math.max(1, Math.min(5, Math.round(rating)));
+          return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n);
+        };
+
+        fetch(publicEndpoint('google-reviews.php'), { credentials: 'same-origin' })
+          .then((res) => res.json())
+          .then((data) => {
+            if (!data || !data.ok) {
+              statusEl.textContent = (data && data.error) ? data.error : 'Unable to load Google reviews at this time.';
+              return;
+            }
+
+            const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+            if (data.rating !== null && data.rating !== undefined) {
+              const summary = document.createElement('div');
+              summary.className = 'sc-reviews-summary';
+              const stars = document.createElement('span');
+              stars.className = 'sc-review-stars';
+              stars.setAttribute('aria-label', `${data.rating} out of 5 stars`);
+              stars.textContent = renderStars(data.rating);
+              summary.appendChild(stars);
+
+              const scoreText = document.createElement('strong');
+              scoreText.textContent = `${data.rating} / 5`;
+              summary.appendChild(scoreText);
+
+              if (data.userRatingCount !== null && data.userRatingCount !== undefined) {
+                const countSpan = document.createElement('span');
+                countSpan.textContent = `(${data.userRatingCount} Google reviews)`;
+                summary.appendChild(countSpan);
+              }
+              if (data.googleMapsUri) {
+                const mapsLink = document.createElement('a');
+                mapsLink.href = data.googleMapsUri;
+                mapsLink.target = '_blank';
+                mapsLink.rel = 'noopener noreferrer';
+                mapsLink.textContent = 'View on Google';
+                summary.appendChild(mapsLink);
+              }
+              headerEl.appendChild(summary);
+            }
+
+            if (reviews.length === 0) {
+              statusEl.textContent = 'No Google reviews are currently available for this business profile.';
+              gridEl.innerHTML = '';
+              return;
+            }
+
+            statusEl.remove();
+            gridEl.innerHTML = '';
+            reviews.forEach((rev) => {
+              const card = document.createElement('article');
+              card.className = 'sc-review-card';
+
+              const top = document.createElement('div');
+              top.className = 'sc-review-card__top';
+              const stars = document.createElement('span');
+              stars.className = 'sc-review-stars';
+              stars.setAttribute('aria-label', `${rev.rating} out of 5 stars`);
+              stars.textContent = renderStars(rev.rating);
+              top.appendChild(stars);
+
+              const body = document.createElement('p');
+              body.className = 'sc-review-card__text';
+              body.textContent = rev.text || 'Rated on Google.';
+
+              const authorWrap = document.createElement('div');
+              authorWrap.className = 'sc-review-card__author';
+              const nameEl = document.createElement('strong');
+              nameEl.textContent = rev.author;
+              const dateEl = document.createElement('span');
+              dateEl.textContent = formatReviewDate(rev);
+              authorWrap.appendChild(nameEl);
+              authorWrap.appendChild(dateEl);
+
+              card.appendChild(top);
+              card.appendChild(body);
+              card.appendChild(authorWrap);
+              gridEl.appendChild(card);
+            });
+
+            if (data.googleMapsUri && !reviewSection.querySelector('.sc-reviews-attribution')) {
+              const attr = document.createElement('p');
+              attr.className = 'sc-reviews-attribution';
+              attr.appendChild(document.createTextNode('Reviews powered by '));
+              const link = document.createElement('a');
+              link.href = data.googleMapsUri;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = 'Google';
+              attr.appendChild(link);
+              reviewSection.querySelector('.container').appendChild(attr);
+            }
+          })
+          .catch(() => {
+            statusEl.textContent = 'Unable to load Google reviews at this time.';
+          });
+      }
     }
   })();
 });

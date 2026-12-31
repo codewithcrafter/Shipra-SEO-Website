@@ -1,11 +1,10 @@
 # Why Link Building for AI Search Citations Is Different From Traditional SEO
 
-* Original page: https://shiprachauhan.in/blog/link-building-ai-search-citations
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/link-building-ai-search-citations
+* Original page: https://demo.shiprachauhan.in/blog/link-building-ai-search-citations
+* Canonical URL: https://demo.shiprachauhan.in/blog/link-building-ai-search-citations
 * Published on: 2026-10-08
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/blog-seo-strategy.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/blog-seo-strategy.webp
 
 ## Summary
 

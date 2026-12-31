@@ -1,7 +1,7 @@
 # Off-Page SEO
 
-* Original page: https://shiprachauhan.in/services/off-page-seo
-* Page type: Services Page
+* Original page: https://demo.shiprachauhan.in/services/off-page-seo
+* Canonical URL: https://demo.shiprachauhan.in/services/off-page-seo
 
 ## Summary
 
@@ -17,7 +17,7 @@ Off-page SEO services determine whether Google trusts your website enough to ran
 
 This page walks through exactly how that authority gets built — the outreach process, the audits, the pricing structure, and the reasoning behind each decision — so you know what you're evaluating before you commit budget to it.
 
-[Book Off-Page SEO Services →](https://shiprachauhan.in/contact)
+[Book Off-Page SEO Services →](https://demo.shiprachauhan.in/contact)
 
 Core Methods
 
@@ -69,7 +69,7 @@ Trust Signals
 
 ## Strengthening Brand E-E-A-T Signals & Generating Qualified Referral Traffic
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 ### E-E-A-T Off-Page Alignment
 
@@ -141,7 +141,7 @@ Service FAQ
 
 Common questions about scope, implementation, and expectations for this service.
 
-[Ask a Question](https://shiprachauhan.in/contact)
+[Ask a Question](https://demo.shiprachauhan.in/contact)
 
 Why does link relevance matter more than link quantity?
 
@@ -179,7 +179,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Technical SEO
 
@@ -187,7 +187,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Local SEO
 
@@ -195,7 +195,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### E-commerce SEO
 
@@ -203,7 +203,7 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ### GEO Services
 
@@ -211,13 +211,13 @@ Product and category page optimization, faceted navigation control, crawl budget
 
 Generative Engine Optimization structuring E-E-A-T content for Google AI Overviews, ChatGPT, and Perplexity citations.
 
-[Explore Service](https://shiprachauhan.in/services/geo-services)
+[Explore Service](https://demo.shiprachauhan.in/services/geo-services)
 
 ## Ready to Improve Your Website's Visibility?
 
 Let's talk about how Off-Page SEO can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -225,20 +225,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/off-page-seo

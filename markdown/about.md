@@ -1,7 +1,7 @@
 # About Shipra Chauhan
 
-* Original page: https://shiprachauhan.in/about
-* Page type: Web page
+* Original page: https://demo.shiprachauhan.in/about
+* Canonical URL: https://demo.shiprachauhan.in/about
 
 ## Summary
 
@@ -187,20 +187,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/about

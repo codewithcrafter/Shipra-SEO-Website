@@ -1,11 +1,10 @@
 # Voice Search and Local SEO: What “Near Me” Queries Actually Need
 
-* Original page: https://shiprachauhan.in/blog/voice-search-local-seo
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/voice-search-local-seo
+* Original page: https://demo.shiprachauhan.in/blog/voice-search-local-seo
+* Canonical URL: https://demo.shiprachauhan.in/blog/voice-search-local-seo
 * Published on: 2026-10-12
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/blog-seo-strategy.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/blog-seo-strategy.webp
 
 ## Summary
 

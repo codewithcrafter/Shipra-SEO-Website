@@ -1,11 +1,10 @@
 # Digital PR vs Traditional Link Building: What Works Better in 2026
 
-* Original page: https://shiprachauhan.in/blog/digital-pr-vs-link-building
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/digital-pr-vs-link-building
+* Original page: https://demo.shiprachauhan.in/blog/digital-pr-vs-link-building
+* Canonical URL: https://demo.shiprachauhan.in/blog/digital-pr-vs-link-building
 * Published on: 2026-10-05
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/seo-workspace.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/seo-workspace.webp
 
 ## Summary
 

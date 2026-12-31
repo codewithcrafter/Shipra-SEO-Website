@@ -273,6 +273,8 @@ foreach ($allArticles as $aSlug => $aData) {
   }
 }
 $provenStrategies = array_values($provenSameCat + $provenOther);
+require_once __DIR__ . '/includes/seo.php';
+ob_start(static function(string $html) use ($slug, $post): string { return seo_render_document($html, '/blog/' . rawurlencode($slug), $post); });
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -280,7 +282,6 @@ $provenStrategies = array_values($provenSameCat + $provenOther);
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?=e($post['title'])?> | Shipra Chauhan</title>
   <meta name="description" content="<?=e($post['description'])?>" />
-  <link rel="canonical" href="https://shiprachauhan.com/blog/<?=e($slug)?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -381,7 +382,7 @@ $provenStrategies = array_values($provenSameCat + $provenOther);
           <aside class="article-left-col">
             <?php if(!empty($post['featured_image'])): ?>
             <figure class="article-featured-figure">
-              <img src="<?=e($siteBasePath)?>/<?=e(ltrim($post['featured_image'], '/'))?>" alt="<?=e($post['title'])?>" class="article-cover" loading="eager" decoding="async" />
+              <img src="<?=e($siteBasePath)?>/<?=e(ltrim($post['featured_image'], '/'))?>" alt="<?=e($post['title'])?>" class="article-cover" loading="eager" decoding="async" fetchpriority="high" width="800" height="450" />
             </figure>
             <?php endif; ?>
 
@@ -449,7 +450,7 @@ $provenStrategies = array_values($provenSameCat + $provenOther);
           <?php foreach($provenStrategies as $strat): ?>
           <article class="article-proven-card">
             <div class="article-proven-card__media">
-              <img src="<?=e($siteBasePath)?>/<?=e(ltrim($strat['image'], '/'))?>" alt="<?=e($strat['title'])?>" loading="lazy" decoding="async" />
+              <img src="<?=e($siteBasePath)?>/<?=e(ltrim($strat['image'], '/'))?>" alt="<?=e($strat['title'])?>" loading="lazy" decoding="async" width="400" height="250" />
             </div>
             <div class="article-proven-card__body">
               <span class="article-proven-card__cat"><?=e($strat['category'])?></span>

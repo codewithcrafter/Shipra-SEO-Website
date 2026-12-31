@@ -1,11 +1,10 @@
 # How AI Overviews Are Changing Local Search Results in 2026
 
-* Original page: https://shiprachauhan.in/blog/ai-overviews-local-search
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/ai-overviews-local-search
+* Original page: https://demo.shiprachauhan.in/blog/ai-overviews-local-search
+* Canonical URL: https://demo.shiprachauhan.in/blog/ai-overviews-local-search
 * Published on: 2026-10-09
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/seo-workspace.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/seo-workspace.webp
 
 ## Summary
 

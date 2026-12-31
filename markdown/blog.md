@@ -1,7 +1,7 @@
 # Search Insights & Strategy
 
-* Original page: https://shiprachauhan.in/blog
-* Page type: Web page
+* Original page: https://demo.shiprachauhan.in/blog
+* Canonical URL: https://demo.shiprachauhan.in/blog
 
 ## Summary
 
@@ -19,89 +19,89 @@ All Articles
 
 By krishna · October 12, 2026
 
-## [Voice Search and Local SEO: What “Near Me” Queries Actually Need](https://shiprachauhan.in/blog/voice-search-local-seo)
+## [Voice Search and Local SEO: What “Near Me” Queries Actually Need](https://demo.shiprachauhan.in/blog/voice-search-local-seo)
 
 Voice search local SEO is about making your business the one answer a phone or smart speaker reads out. It needs conversational sentence structures, structured local schema, and exact matching of conversational search intent.
 
-[Continue Reading →](https://shiprachauhan.in/blog/voice-search-local-seo)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/voice-search-local-seo)
 
 By krishna · October 11, 2026
 
-## [Multi-Location SEO: How to Avoid Cannibalization Across City Pages](https://shiprachauhan.in/blog/multi-location-seo-cannibalization)
+## [Multi-Location SEO: How to Avoid Cannibalization Across City Pages](https://demo.shiprachauhan.in/blog/multi-location-seo-cannibalization)
 
 Multi location SEO cannibalization happens when two or more of your city pages compete for the same search query, so Google splits ranking signals between them. Learn how unique local content and proper internal linking prevent this.
 
-[Continue Reading →](https://shiprachauhan.in/blog/multi-location-seo-cannibalization)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/multi-location-seo-cannibalization)
 
 By krishna · October 10, 2026
 
-## [Review Response Strategy: How Responding to Reviews Affects Local Rankings](https://shiprachauhan.in/blog/review-response-local-seo)
+## [Review Response Strategy: How Responding to Reviews Affects Local Rankings](https://demo.shiprachauhan.in/blog/review-response-local-seo)
 
 Review response local SEO is the practice of replying to Google reviews so that customers trust you more and search algorithms recognize active local profile engagement.
 
-[Continue Reading →](https://shiprachauhan.in/blog/review-response-local-seo)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/review-response-local-seo)
 
 By krishna · October 9, 2026
 
-## [How AI Overviews Are Changing Local Search Results in 2026](https://shiprachauhan.in/blog/ai-overviews-local-search)
+## [How AI Overviews Are Changing Local Search Results in 2026](https://demo.shiprachauhan.in/blog/ai-overviews-local-search)
 
 AI Overviews local search is no longer an experiment. In 2026, when someone types "best dentist near me" or emergency queries, Google synthesizes extractable answer units directly into position zero.
 
-[Continue Reading →](https://shiprachauhan.in/blog/ai-overviews-local-search)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/ai-overviews-local-search)
 
 By krishna · October 8, 2026
 
-## [Why Link Building for AI Search Citations Is Different From Traditional SEO](https://shiprachauhan.in/blog/link-building-ai-search-citations)
+## [Why Link Building for AI Search Citations Is Different From Traditional SEO](https://demo.shiprachauhan.in/blog/link-building-ai-search-citations)
 
 Link building for AI search citations is a different job from traditional link building, because the goal is no longer just PageRank transfer — it's teaching LLMs to attribute authoritative claims to your brand.
 
-[Continue Reading →](https://shiprachauhan.in/blog/link-building-ai-search-citations)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/link-building-ai-search-citations)
 
 By krishna · October 7, 2026
 
-## [Toxic Backlinks Disavow Guide: How to Identify and Disavow Them Safely](https://shiprachauhan.in/blog/toxic-backlinks-disavow)
+## [Toxic Backlinks Disavow Guide: How to Identify and Disavow Them Safely](https://demo.shiprachauhan.in/blog/toxic-backlinks-disavow)
 
 The toxic backlinks disavow process is how you tell Google to ignore harmful links pointing to your website, but misusing the disavow tool can cause more damage than the spam links themselves.
 
-[Continue Reading →](https://shiprachauhan.in/blog/toxic-backlinks-disavow)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/toxic-backlinks-disavow)
 
 By krishna · October 6, 2026
 
-## [Unlinked Brand Mentions SEO: How Brand Mentions Without Links Still Help](https://shiprachauhan.in/blog/unlinked-brand-mentions-seo)
+## [Unlinked Brand Mentions SEO: How Brand Mentions Without Links Still Help](https://demo.shiprachauhan.in/blog/unlinked-brand-mentions-seo)
 
 Unlinked brand mentions SEO is the concept that when credible websites mention your brand name without hyperlinking, LLMs and modern search engines still absorb entity authority signals.
 
-[Continue Reading →](https://shiprachauhan.in/blog/unlinked-brand-mentions-seo)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/unlinked-brand-mentions-seo)
 
 By krishna · October 5, 2026
 
-## [Digital PR vs Traditional Link Building: What Works Better in 2026](https://shiprachauhan.in/blog/digital-pr-vs-link-building)
+## [Digital PR vs Traditional Link Building: What Works Better in 2026](https://demo.shiprachauhan.in/blog/digital-pr-vs-link-building)
 
 The digital PR vs link building debate has a fairly clear answer in 2026. Digital PR earns stronger, longer-lasting editorial links from high-trust media outlets that search algorithms value most.
 
-[Continue Reading →](https://shiprachauhan.in/blog/digital-pr-vs-link-building)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/digital-pr-vs-link-building)
 
 By krishna · October 4, 2026
 
-## [Title Tag and Meta Description Best Practices for 2026 Search Results](https://shiprachauhan.in/blog/title-tag-optimization-best-practices)
+## [Title Tag and Meta Description Best Practices for 2026 Search Results](https://demo.shiprachauhan.in/blog/title-tag-optimization-best-practices)
 
 The short version of title tag and meta description best practices in 2026 is this: write the title tag to match exact search intent, and the meta description to maximize organic click-through rates.
 
-[Continue Reading →](https://shiprachauhan.in/blog/title-tag-optimization-best-practices)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/title-tag-optimization-best-practices)
 
 By krishna · October 3, 2026
 
-## [Internal Linking Strategy SEO: How Many Links Is Too Many on One Page](https://shiprachauhan.in/blog/internal-linking-strategy-seo)
+## [Internal Linking Strategy SEO: How Many Links Is Too Many on One Page](https://demo.shiprachauhan.in/blog/internal-linking-strategy-seo)
 
 A solid internal linking strategy has no magic number, but the rule is simple: add contextual links within topic silos to route equity directly to commercial pillar pages.
 
-[Continue Reading →](https://shiprachauhan.in/blog/internal-linking-strategy-seo)
+[Continue Reading →](https://demo.shiprachauhan.in/blog/internal-linking-strategy-seo)
 
 ## Ready to Improve Your Website's Visibility?
 
 Want help applying these SEO strategies to your own website? Let's connect.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Knowledge & Verification
 
@@ -153,20 +153,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/blog

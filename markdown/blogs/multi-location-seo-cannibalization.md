@@ -1,11 +1,10 @@
 # Multi-Location SEO: How to Avoid Cannibalization Across City Pages
 
-* Original page: https://shiprachauhan.in/blog/multi-location-seo-cannibalization
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/multi-location-seo-cannibalization
+* Original page: https://demo.shiprachauhan.in/blog/multi-location-seo-cannibalization
+* Canonical URL: https://demo.shiprachauhan.in/blog/multi-location-seo-cannibalization
 * Published on: 2026-10-11
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/seo-workspace.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/seo-workspace.webp
 
 ## Summary
 

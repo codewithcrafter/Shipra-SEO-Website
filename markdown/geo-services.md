@@ -1,7 +1,7 @@
 # Generative Engine Optimization (GEO)
 
-* Original page: https://shiprachauhan.in/services/geo-services
-* Page type: Service Pages
+* Original page: https://demo.shiprachauhan.in/services/geo-services
+* Canonical URL: https://demo.shiprachauhan.in/services/geo-services
 
 ## Summary
 
@@ -17,7 +17,7 @@ Generative engine optimization (GEO) is the practice of structuring content so A
 
 Traditional SEO still matters — but it was built for a world where users click through ten blue links. AI search tools work differently. They read your content, extract the parts that answer a question well, and hand that answer to the user without a click. Ranking in that system needs a different kind of optimization, and that's what GEO covers.
 
-[Book a GEO Consultation →](https://shiprachauhan.in/contact)
+[Book a GEO Consultation →](https://demo.shiprachauhan.in/contact)
 
 Search Generative Architecture
 
@@ -101,7 +101,7 @@ Off-Page Entity Signals
 
 ## Digital PR Brand Mentions, Entity Authority & Unlinked Brand Mention Signals
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 ### Unlinked Brand Mentions
 
@@ -121,7 +121,7 @@ Enterprise & Startups
 
 GEO isn't only relevant to large enterprises with dedicated SEO teams. Small and growing businesses in Delhi are often better positioned to move quickly on this than larger competitors, precisely because GEO rewards specific, well-structured content over sheer volume or domain authority built over years.
 
-[Book a Consultation →](https://shiprachauhan.in/contact)
+[Book a Consultation →](https://demo.shiprachauhan.in/contact)
 
 ### Scalable AI Search Visibility Services for Small Business & High-Growth Startups
 
@@ -169,7 +169,7 @@ Service FAQ
 
 Common questions about scope, implementation, and expectations for this service.
 
-[Ask a Question](https://shiprachauhan.in/contact)
+[Ask a Question](https://demo.shiprachauhan.in/contact)
 
 What is Generative Engine Optimization (GEO)?
 
@@ -207,7 +207,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Technical SEO
 
@@ -215,7 +215,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScript rendering, and structured data.
 
-[Explore Service](https://shiprachauhan.in/services/technical-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/technical-seo)
 
 ### Off-Page SEO
 
@@ -223,7 +223,7 @@ Crawlability, indexability, Core Web Vitals, broken links, XML sitemaps, JavaScr
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### Local SEO
 
@@ -231,7 +231,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### E-commerce SEO
 
@@ -239,13 +239,13 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ## Ready to Improve Your Website's Visibility?
 
 Let's talk about how Generative Engine Optimization (GEO) can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -253,20 +253,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/geo-services

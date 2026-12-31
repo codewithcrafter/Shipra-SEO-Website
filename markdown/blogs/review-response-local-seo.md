@@ -1,11 +1,10 @@
 # Review Response Strategy: How Responding to Reviews Affects Local Rankings
 
-* Original page: https://shiprachauhan.in/blog/review-response-local-seo
-* Page type: Blog
-* Canonical URL: https://shiprachauhan.in/blog/review-response-local-seo
+* Original page: https://demo.shiprachauhan.in/blog/review-response-local-seo
+* Canonical URL: https://demo.shiprachauhan.in/blog/review-response-local-seo
 * Published on: 2026-10-10
 * Author: Shipra Chauhan
-* Featured Image: https://shiprachauhan.in/assets/images/blog-seo-strategy.webp
+* Featured Image: https://demo.shiprachauhan.in/assets/images/blog-seo-strategy.webp
 
 ## Summary
 

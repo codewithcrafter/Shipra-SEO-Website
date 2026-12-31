@@ -1,7 +1,7 @@
 # Technical SEO
 
-* Original page: https://shiprachauhan.in/services/technical-seo
-* Page type: Service Page
+* Original page: https://demo.shiprachauhan.in/services/technical-seo
+* Canonical URL: https://demo.shiprachauhan.in/services/technical-seo
 
 ## Summary
 
@@ -17,7 +17,7 @@ A technical SEO audit finds and fixes the underlying issues stopping a website f
 
 Most sites carrying real technical debt don't show obvious symptoms. Traffic can look stable while crawl budget is being wasted on duplicate or low-value URLs, key pages sit unindexed, or Core Web Vitals are quietly capping how high a page can rank. A proper audit surfaces these issues before they compound.
 
-[Book a Technical Audit →](https://shiprachauhan.in/contact) [See What's Covered ↓](https://shiprachauhan.in/services/technical-seo#website-audit)
+[Book a Technical Audit →](https://demo.shiprachauhan.in/contact) [See What's Covered ↓](https://demo.shiprachauhan.in/services/technical-seo#website-audit)
 
 Website audit
 
@@ -149,7 +149,7 @@ Service FAQ
 
 Common questions about scope, implementation, and expectations for this service.
 
-[Ask a Question](https://shiprachauhan.in/contact)
+[Ask a Question](https://demo.shiprachauhan.in/contact)
 
 Why should Technical SEO be addressed before content or link building?
 
@@ -187,7 +187,7 @@ Explore our additional SEO services and solutions.
 
 Pillar-cluster content architecture, semantic keyword mapping, internal linking, and page-level intent optimization.
 
-[Explore Service](https://shiprachauhan.in/services/on-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/on-page-seo)
 
 ### Off-Page SEO
 
@@ -195,7 +195,7 @@ Pillar-cluster content architecture, semantic keyword mapping, internal linking,
 
 White-hat link building, digital PR outreach, brand mention reclamation, and algorithm-resilient domain authority.
 
-[Explore Service](https://shiprachauhan.in/services/off-page-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/off-page-seo)
 
 ### Local SEO
 
@@ -203,7 +203,7 @@ White-hat link building, digital PR outreach, brand mention reclamation, and alg
 
 Google Business Profile optimization, NAP citation consistency, review signals, and Google Map Pack rankings.
 
-[Explore Service](https://shiprachauhan.in/services/local-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/local-seo)
 
 ### E-commerce SEO
 
@@ -211,7 +211,7 @@ Google Business Profile optimization, NAP citation consistency, review signals, 
 
 Product and category page optimization, faceted navigation control, crawl budget scaling, and Product schema.
 
-[Explore Service](https://shiprachauhan.in/services/ecommerce-seo)
+[Explore Service](https://demo.shiprachauhan.in/services/ecommerce-seo)
 
 ### GEO Services
 
@@ -219,13 +219,13 @@ Product and category page optimization, faceted navigation control, crawl budget
 
 Generative Engine Optimization structuring E-E-A-T content for Google AI Overviews, ChatGPT, and Perplexity citations.
 
-[Explore Service](https://shiprachauhan.in/services/geo-services)
+[Explore Service](https://demo.shiprachauhan.in/services/geo-services)
 
 ## Ready to Improve Your Website's Visibility?
 
 Let's talk about how Technical SEO can support your organic growth goals.
 
-[Book a Consultation](https://shiprachauhan.in/contact) [Contact Me](https://shiprachauhan.in/contact)
+[Book a Consultation](https://demo.shiprachauhan.in/contact) [Contact Me](https://demo.shiprachauhan.in/contact)
 
 Direct Enquiry
 
@@ -233,20 +233,10 @@ Direct Enquiry
 
 Fill out the details below and submit to open your email application pre-filled with your message for Shipra Chauhan.
 
-Full Name *
 
-Phone Number *
 
-Email Address *
 
-Project Name *
 
-Message / Query *
 
-Submit Enquiry
 
 **Almost done:** Your email application will open with your enquiry details. Please review and press **Send** in your email app to deliver it to [contact@shiprachauhan.com](mailto:contact@shiprachauhan.com).
-
-## Canonical URL
-
-https://shiprachauhan.in/services/technical-seo
