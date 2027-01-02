@@ -425,7 +425,7 @@ function seo_render_document(string $html, string $path, array $post = []): stri
             $json = json_encode($block, $jsonFlags);
             if ($json !== false) $tags .= '  <script type="application/ld+json">' . $json . "</script>\n";
         }
-    } elseif ($path === '/blog/voice-search-local-seo' || $path === '/blog/toxic-backlinks-disavow') {
+    } elseif ($isArticle) {
         $postWebPage = [
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
